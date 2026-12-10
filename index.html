@@ -24,6 +24,11 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .tabs a small{font:600 12px Barlow,sans-serif;margin-left:5px}
 .tabs a.on{color:var(--ink);background:var(--panel)}
 .top .sp{flex:1}
+.hgroup{display:flex;gap:4px}
+.hb{display:inline-flex;align-items:center;gap:6px;background:transparent;border-color:transparent;padding:0 10px}
+.hb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hb:hover{background:#243245}
+@media(max-width:700px){.hb span{display:none}}
 .app{display:grid;grid-template-columns:64px minmax(0,1fr) 300px;height:calc(100vh - 59px);min-height:560px}
 .tools{display:flex;flex-direction:column;gap:4px;padding:10px 6px;border-right:1px solid var(--line);background:var(--panel)}
 .tool{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:6px 2px;border-radius:6px;border:0;background:transparent;color:var(--ink);font:600 11px Barlow,sans-serif;cursor:pointer;position:relative}
@@ -36,12 +41,16 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .menu button{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);font:14px Barlow,sans-serif;padding:9px 10px;border-radius:4px;cursor:pointer}
 .menu button:hover{background:#243245}
 .stage{display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto}
-.canvasWrap{flex:1;min-height:260px;position:relative;background:#0b0f14 repeating-conic-gradient(#151c25 0 25%,#0f141b 0 50%) 0 0/20px 20px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;padding:28px}
-#cv{max-width:100%;max-height:100%;touch-action:none;box-shadow:0 8px 30px #0008;display:block}
+.canvasWrap{flex:1;min-height:260px;position:relative;background:#0b0f14 repeating-conic-gradient(#151c25 0 25%,#0f141b 0 50%) 0 0/20px 20px;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
+.scroller{flex:1;min-height:0;overflow:auto;display:flex;padding:28px}
+.scroller.pan{cursor:grab}
+#cv{margin:auto;flex:none;touch-action:none;box-shadow:0 8px 30px #0008;display:block}
+.zoom{position:absolute;right:10px;top:10px;display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;z-index:2}
+.zoom button{min-height:30px;border:0;border-radius:0;padding:0 10px;font-size:13px;background:var(--panel)}
 #paintBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;box-shadow:0 6px 20px #0009;z-index:3}
 #paintBar.show{display:flex}
 #paintBar input[type=range]{width:110px}
-.hint{position:absolute;bottom:6px;left:0;right:0;text-align:center;color:var(--mute);font-size:12px;pointer-events:none}
+.hint{text-align:center;color:var(--mute);font-size:12px;padding:4px 8px 6px}
 .views{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-bottom:2px}.views>button:not(.vthumb){flex:none;white-space:nowrap}
 .vthumb{flex:none;border:2px solid transparent;border-radius:4px;padding:0;background:none;cursor:pointer}
 .vthumb.on{border-color:var(--acc)}
@@ -84,7 +93,7 @@ dialog img{max-width:100%;display:block;margin:10px 0}
   .tools{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}
   .tool{flex:1 0 56px}.tools hr{display:none}
   .menu{left:0;top:56px}
-  .canvasWrap{min-height:0;padding:14px}
+  .canvasWrap{min-height:0}.scroller{padding:14px;max-height:70vh}
   .layers{border-left:0;border-top:1px solid var(--line)}
   .hint{display:none}
 }
@@ -99,6 +108,7 @@ dialog img{max-width:100%;display:block;margin:10px 0}
     <a href="#slider" data-tab="slider">Slider<small>1274×716</small></a>
   </nav>
   <span class="sp"></span>
+  <div class="hgroup"><button class="hb" id="tUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Deshacer</span></button><button class="hb" id="tRedo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Rehacer</span></button><button class="hb" id="tSet" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button></div>
   <button id="expOne">Exportar esta</button>
   <button id="expAll" class="cta">Exportar pestaña (.zip)</button>
 </header>
@@ -118,11 +128,6 @@ dialog img{max-width:100%;display:block;margin:10px 0}
         <button data-fx="ab">Aberración cromática</button>
       </div>
     </div>
-    <hr>
-    <button class="tool" id="tUndo" title="Deshacer (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Deshacer</button>
-    <button class="tool" id="tRedo" title="Rehacer (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>Rehacer</button>
-    <hr>
-    <button class="tool" id="tSet" title="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
     <input type="file" id="up" accept="image/png,image/jpeg,image/webp,.tga" multiple hidden>
   </nav>
 
@@ -133,8 +138,9 @@ dialog img{max-width:100%;display:block;margin:10px 0}
         <label class="note" style="display:flex;gap:6px;align-items:center;margin:0">Pincel <input type="range" id="brush" min="4" max="200" value="40"></label>
         <button id="pAll">Todo</button><button id="pClear">Limpiar</button><button id="pDone" class="cta">Listo</button>
       </div>
-      <canvas id="cv"></canvas>
-      <div class="hint" id="hint">Clic en un objeto para seleccionarlo · arrastrá para moverlo · esquinas para escalar · círculo para rotar (Shift: de a 15°)</div>
+      <div class="zoom" role="group" aria-label="Zoom de la vista previa"><button id="z1">1×</button><button id="z2">2×</button></div>
+      <div class="scroller" id="scroller"><canvas id="cv"></canvas></div>
+      <div class="hint" id="hint">Clic en un objeto para seleccionarlo · arrastrá para moverlo · esquinas para escalar · círculo para rotar (Shift: de a 15°) · rueda del mouse: 1× / 2× · barra espaciadora + arrastrar: desplazar</div>
     </div>
     <div class="views" id="views"></div>
   </section>
@@ -218,7 +224,7 @@ const BLENDS=[["source-over","Normal"],["multiply","Multiplicar"],["screen","Tra
 const FXN={noise:"Ruido",inner:"Sombra interna",glow:"Luz",ab:"Aberración"};
 const L={
   bg:o=>({id:uid(),type:"bg",name:"Fondo",vis:true,op:100,blend:"source-over",bt:"rad",c1:"#d8362c",c2:"#7c140f",p1:[.5,.5],p2:[1.05,.5],img:"",blur:12,ox:0,oy:0,z:1,...o}),
-  image:o=>({id:uid(),type:"image",name:"Imagen",vis:true,op:100,blend:"source-over",img:SAMPLE,x:0,y:0,sc:1,rot:0,wear:0,seed:7,sh:45,mask:"",...o}),
+  image:o=>({id:uid(),type:"image",name:"Imagen",vis:true,op:100,blend:"source-over",img:SAMPLE,x:0,y:0,sc:1,rot:0,wear:0,seed:7,sh:45,blur:0,mask:"",...o}),
   text:o=>({id:uid(),type:"text",name:"Texto",vis:true,op:100,blend:"source-over",str:"TEXTO",font:"Barlow Condensed",size:48,color:"#f2a43a",ls:4,x:0,y:0,rot:0,...o}),
   contour:o=>({id:uid(),type:"contour",name:"Contorno",vis:true,op:100,blend:"source-over",w:8,r:18,c1:"#f2a43a",c2:"#ffe08a",grad:false,...o}),
   fx:(k,o)=>({id:uid(),type:"fx",fx:k,name:FXN[k],vis:true,op:{noise:18,inner:60,glow:50,ab:100}[k],blend:{noise:"overlay",inner:"source-over",glow:"screen",ab:"source-over"}[k],size:60,color:k==="glow"?"#ffffff":"#000000",amt:3,p1:[.5,.5],p2:[.9,.5],...o})
@@ -320,7 +326,7 @@ function layerCanvas(l,s,W,H,acc,ctr){
     else{x.fillStyle=l.c1;x.fillRect(0,0,W,H);}
   }else if(l.type==="image"){
     const im=worn(l.img,l.wear,l.seed);if(!im)return null;const k=l.sc*s;
-    x.translate(l.x*s,l.y*s);x.rotate(l.rot*Math.PI/180);
+    if(l.blur)x.filter=`blur(${l.blur*s}px)`;x.translate(l.x*s,l.y*s);x.rotate(l.rot*Math.PI/180);
     if(l.sh){x.shadowColor=`rgba(0,0,0,${l.sh/100})`;x.shadowBlur=24*s;x.shadowOffsetY=8*s;x.shadowOffsetX=3*s;}
     x.drawImage(im,-im.width*k/2,-im.height*k/2,im.width*k,im.height*k);
   }else if(l.type==="text"){
@@ -358,12 +364,26 @@ function render(v,s=1,opt={}){
 
 /* ---------- lienzo: manijas ---------- */
 const cv=$("#cv");let ps=1;
+let zoom=store.get("cs2t-zoom")===2?2:1;
 function fitCanvas(){
-  const P=PRE[V().kind],wr=$("#wrap").getBoundingClientRect(),pad=window.innerWidth<900?28:56;
-  const k=Math.min((wr.width-pad)/P.w,(Math.max(200,wr.height)-pad)/P.h);
-  cv.style.width=Math.max(120,P.w*k)+"px";cv.style.height=Math.max(68,P.h*k)+"px";
-  ps=clamp(Math.round(P.w*k*(devicePixelRatio||1)/P.w*2)/2,1,2);
+  const P=PRE[V().kind];cv.style.width=P.w*zoom+"px";cv.style.height=P.h*zoom+"px";
+  ps=clamp(Math.round(zoom*(devicePixelRatio||1)*2)/2,1,3);
+  $("#z1").classList.toggle("on2",zoom===1);$("#z2").classList.toggle("on2",zoom===2);
 }
+function setZoom(z,e){
+  if(z===zoom)return;const sc=$("#scroller"),r=cv.getBoundingClientRect(),sr=sc.getBoundingClientRect();
+  const fx=e?(e.clientX-r.left)/r.width:.5,fy=e?(e.clientY-r.top)/r.height:.5,ax=e?e.clientX-sr.left:sr.width/2,ay=e?e.clientY-sr.top:sr.height/2;
+  zoom=z;store.set("cs2t-zoom",z);fitCanvas();
+  sc.scrollLeft=cv.offsetLeft+fx*cv.offsetWidth-ax;sc.scrollTop=cv.offsetTop+fy*cv.offsetHeight-ay;draw();
+}
+$("#z1").onclick=()=>setZoom(1);$("#z2").onclick=()=>setZoom(2);
+$("#scroller").addEventListener("wheel",e=>{if(e.shiftKey)return;e.preventDefault();setZoom(e.deltaY<0?2:1,e);},{passive:false});
+let space=false,panS=null;
+document.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.target.matches?.("input,select,textarea,button")){e.preventDefault();space=true;$("#scroller").classList.add("pan");}});
+document.addEventListener("keyup",e=>{if(e.code==="Space"){space=false;$("#scroller").classList.remove("pan");}});
+$("#scroller").addEventListener("pointerdown",e=>{if(!(space||e.button===1))return;e.preventDefault();e.stopPropagation();const sc=$("#scroller");panS={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};sc.setPointerCapture(e.pointerId);},true);
+$("#scroller").addEventListener("pointermove",e=>{if(!panS)return;const sc=$("#scroller");sc.scrollLeft=panS.l-(e.clientX-panS.x);sc.scrollTop=panS.t-(e.clientY-panS.y);});
+$("#scroller").addEventListener("pointerup",()=>panS=null);
 const rot=(x,y,a)=>{const c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c];};
 function handles(l){ // [{id,x,y,kind}] en coords de documento
   const P=PRE[V().kind],f=P.w/cv.getBoundingClientRect().width;
@@ -437,7 +457,7 @@ cv.addEventListener("pointermove",e=>{if(drag||paint){cv.style.cursor=paint?"cro
 
 /* ---------- panel de capas ---------- */
 const PROPS={
-  image:[["wear","Desgaste","range",0,100,"%"],["seed","Variante","seed"],["sh","Sombra","range",0,100,"%"],["img","Imagen","img"],["mask","Delante del contorno","mask"]],
+  image:[["fit","","fit"],["wear","Desgaste","range",0,100,"%"],["blur","Desenfoque","range",0,40,"px"],["seed","Variante","seed"],["sh","Sombra","range",0,100,"%"],["img","Imagen","img"],["mask","Delante del contorno","mask"]],
   text:[["str","Texto","text"],["font","Fuente","font"],["color","Color","color"],["ls","Espaciado","range",0,30,"px"]],
   bg:[["bt","Tipo","bt"],["c1","Color 1","color"],["c2","Color 2","color"],["img","Imagen","img"],["blur","Desenfoque","range",0,40,"px"],["z","Zoom","range",1,3,"×",.05]],
   contour:[["c1","Color 1","color"],["c2","Color 2","color"],["grad","Degradado","check"]],
@@ -464,6 +484,7 @@ function propHTML(l){
     else if(t==="bt")h+=`<label class="pf">${lab}<select data-p="bt">${[["color","Color plano"],["lin","Degradado lineal"],["rad","Degradado radial"],["img","Imagen"]].map(([v,n])=>`<option value="${v}"${v===l.bt?" selected":""}>${n}</option>`).join("")}</select><span></span></label>`;
     else if(t==="img")h+=`<label class="pf">${lab}<select data-p="${k}">${[...lib].map(([key,E])=>`<option value="${key}"${key===l[k]?" selected":""}>${esc(E.name)}</option>`).join("")}</select><span></span></label>`;
     else if(t==="seed")h+=`<label class="pf">${lab}<span style="color:var(--ink)">${l.seed}</span><button data-act="seed" style="min-height:30px;padding:0 8px;font-size:12px">Otra</button></label>`;
+    else if(t==="fit")h+=`<div class="acts" style="margin:0 0 6px"><button data-act="fill">Cubrir el lienzo</button><button data-act="fit80">Encajar</button><button data-act="rot0">Sin rotación</button></div>`;
     else if(t==="mask")h+=`<div class="acts"><button data-act="mask">${l.mask?"Editar":"Pintar"} parte por delante del contorno</button></div>`;
   }
   h+=`<div class="acts"><button data-act="up" title="Subir capa">↑</button><button data-act="down" title="Bajar capa">↓</button><button data-act="dup">Duplicar</button><button data-act="del">Eliminar</button></div>`;
@@ -494,6 +515,8 @@ $("#lyr").addEventListener("click",e=>{
     else if(a==="down"&&i>0){ls.splice(i,1);ls.splice(i-1,0,l);}
     else if(a==="dup"){const c=JSON.parse(JSON.stringify(l));c.id=uid();c.name=l.name+" copia";if(c.x!=null){c.x+=12;c.y+=12;}ls.splice(i+1,0,c);selId=c.id;}
     else if(a==="del"){ls.splice(i,1);selId=null;}
+    else if(a==="fill"||a==="fit80"){const c=lib.get(l.img)?.canvas,P=PRE[V().kind];if(c){l.sc=a==="fill"?Math.max(P.w/c.width,P.h/c.height):fitSc(l.img,V().kind);l.x=P.w/2;l.y=P.h/2;}}
+    else if(a==="rot0"){l.rot=0;}
     else if(a==="seed"){l.seed=1+Math.floor(Math.random()*9999);}
     else if(a==="mask"){startPaint(l);return;}
     commit();refreshLayers();draw();return;}
@@ -537,10 +560,10 @@ $("#tSet").onclick=()=>$("#set").showModal();$("#setClose").onclick=()=>$("#set"
 
 async function ingest(file,name){
   try{const c=await loadFile(file),k=addLib(name,c),E=lib.get(k),P=PRE[V().kind];
-    if(E.alpha){const s=selId&&layer(selId);
-      if(s&&s.type==="image"&&s.img===SAMPLE){s.img=k;s.name=name;s.sc=fitSc(k,V().kind);commit();}
-      else insert(L.image({img:k,name,x:P.w/2,y:P.h/2,sc:fitSc(k,V().kind)}));}
-    else insert(L.bg({bt:"img",img:k,name:"Fondo · "+name}),true);
+    const s=selId&&layer(selId);
+    if(s&&s.type==="image"&&s.img===SAMPLE){s.img=k;s.name=name;s.sc=fitSc(k,V().kind);s.x=P.w/2;s.y=P.h/2;commit();}
+    else if(E.alpha)insert(L.image({img:k,name,x:P.w/2,y:P.h/2,sc:fitSc(k,V().kind)}));
+    else{const c=E.canvas,ls=V().layers,nl=L.image({img:k,name,x:P.w/2,y:P.h/2,sc:Math.max(P.w/c.width,P.h/c.height),sh:0});let i=0;while(i<ls.length&&ls[i].type==="bg")i++;ls.splice(i,0,nl);selId=nl.id;commit();refreshLayers();draw();}
     driveUpload(file,name);
   }catch(err){toast("No se pudo abrir "+name+": "+err.message);}
 }
