@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CS2 thumbs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23121820%22/%3E%3Crect%20x%3D%228%22%20y%3D%2214%22%20width%3D%2248%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23f2a43a%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2218%22%20width%3D%2240%22%20height%3D%2228%22%20rx%3D%224%22%20fill%3D%22%23c4302a%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2211%22%20fill%3D%22%23f4efe6%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%228.5%22%20fill%3D%22%232d5bd6%22/%3E%3Cpath%20d%3D%22M32%2025.5l1.9%204.2%204.6.4-3.5%203%201.1%204.5-4.1-2.4-4.1%202.4%201.1-4.5-3.5-3%204.6-.4z%22%20fill%3D%22%23f2a43a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;800&family=Anton&family=Bebas+Neue&family=Oswald:wght@500;700&family=Russo+One&family=Permanent+Marker&family=Inter:wght@800&display=swap" rel="stylesheet">
 <style>
@@ -63,6 +64,22 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .lrow:hover{background:#223044}
 .lrow.sel{background:#243a52;border-color:#35567a}
 .lrow.drop{border-top:2px solid var(--acc)}
+.lrow{box-shadow:inset 4px 0 0 var(--tc,#556)}
+.tools .tool svg{color:var(--tc)}
+.lrow.dropin{outline:2px solid var(--acc);outline-offset:-2px;background:#1f3550}
+.lrow.child{grid-template-columns:auto minmax(0,1fr) 34px;margin-left:26px;padding:2px 6px;position:relative}
+.lrow.child:before{content:"";position:absolute;left:-14px;top:0;bottom:50%;border-left:1px solid #3a4b60;border-bottom:1px solid #3a4b60;width:10px}
+.lrow.child .fxi{width:30px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--acc);font:700 12px Barlow}
+.lrow.child .nm{font-size:13px}
+.props.childp{margin-left:26px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px;max-height:52vh;overflow:auto}
+.pcard{background:#111821;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.pcard.cur{border-color:var(--acc)}
+.pcard img,.pcard .ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0b0f14}
+.pcard b{font-weight:600;font-size:14px;padding:6px 8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard small{color:var(--mute);font-size:11px;padding:0 8px}
+.pcard .acts{padding:6px 8px 8px;margin:0}
+#proj{width:min(92vw,720px);max-width:min(92vw,720px)}
 .th{display:flex;gap:4px}
 .th .mt{width:30px;background:#000;outline:1px solid #3a4b60}
 .th .mt.edit{outline:2px solid var(--acc)}
@@ -114,7 +131,7 @@ dialog img{max-width:100%;display:block;margin:10px 0}
     <a href="#slider" data-tab="slider">Slider<small>1274×716</small></a>
   </nav>
   <span class="sp"></span>
-  <div class="hgroup"><button class="hb" id="tUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Deshacer</span></button><button class="hb" id="tRedo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Rehacer</span></button><button class="hb" id="tSet" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button></div>
+  <div class="hgroup"><button class="hb" id="tProj" title="Proyectos (Ctrl+S guarda)" aria-label="Proyectos"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span id="projLbl">Proyectos</span></button><button class="hb" id="tUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Deshacer</span></button><button class="hb" id="tRedo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Rehacer</span></button><button class="hb" id="tSet" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button></div>
   <button id="expOne">Exportar esta</button>
   <button id="expAll" class="cta">Exportar pestaña (.zip)</button>
 </header>
@@ -157,6 +174,16 @@ dialog img{max-width:100%;display:block;margin:10px 0}
   </aside>
 </main>
 
+<dialog id="proj">
+  <h3>Proyectos</h3>
+  <p class="note" id="projSrc"></p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <input type="text" id="projName" placeholder="Nombre del proyecto" style="flex:1;min-width:180px">
+    <button id="projSave" class="cta">Guardar</button><button id="projNew">Nuevo</button><button id="projDrive" hidden>Conectar Drive</button>
+  </div>
+  <div class="pgrid" id="projList"></div>
+  <div style="text-align:right;margin-top:10px"><button id="projClose">Cerrar</button></div>
+</dialog>
 <dialog id="set">
   <h3>Ajustes</h3>
   <label class="pf" style="grid-template-columns:auto 1fr"><input type="checkbox" id="x2"> Exportar al doble de tamaño (2×)</label>
@@ -199,10 +226,10 @@ function sampleSticker(){
   x.fillStyle="#f4efe6";x.font='800 64px "Barlow Condensed",sans-serif';x.textAlign="center";x.fillText("COP3TE",0,215);
   return c;
 }
-function addLib(name,canvas,key=uid()){
+function addLib(name,canvas,key=uid(),blob=null,driveId=null){
   const d=canvas.getContext("2d").getImageData(0,0,canvas.width,canvas.height).data;
   let alpha=false;for(let i=3;i<d.length;i+=28)if(d[i]<250){alpha=true;break;}
-  lib.set(key,{name,canvas,alpha});return key;
+  lib.set(key,{name,canvas,alpha,blob,driveId});return key;
 }
 function decodeTGA(buf){
   const u=new Uint8Array(buf),dv=new DataView(buf);
@@ -258,7 +285,9 @@ let tab=location.hash==="#slider"?"slider":"header";
 const curBy=store.get("cs2t-cur")||{};
 let cur=0,selId=null,paint=null;
 const V=()=>views[cur];
-const layer=id=>V().layers.find(l=>l.id===id);
+const layer=id=>{for(const l of V().layers){if(l.id===id)return l;if(l.fxs)for(const f of l.fxs)if(f.id===id)return f;}return null;};
+const parentOf=id=>V().layers.find(l=>l.fxs&&l.fxs.some(f=>f.id===id))||null;
+const listOf=l=>{const p=parentOf(l.id);return p?p.fxs:V().layers;};
 const tabViews=()=>views.map((v,i)=>[v,i]).filter(([v])=>v.kind===tab);
 const persist=()=>{store.set("cs2t-v2",views);curBy[tab]=V()?.id;store.set("cs2t-cur",curBy);};
 let hist=[],hi=-1;
@@ -369,20 +398,28 @@ function layerCanvas(l,s,W,H,acc,ctr){
   }
   return c;
 }
+function applyFxs(c,l,s,W,H){
+  if(!l.fxs||!l.fxs.length)return;
+  for(const f of l.fxs){if(!f.vis)continue;const keep=mk(W,H);keep.getContext("2d").drawImage(c,0,0);let src;
+    if(f.fx==="inner"){const inv=mk(W,H),ix=inv.getContext("2d");ix.fillStyle="#000";ix.fillRect(0,0,W,H);ix.globalCompositeOperation="destination-out";ix.drawImage(keep,0,0);
+      src=mk(W,H);const sx=src.getContext("2d");sx.shadowColor=f.color;sx.shadowBlur=f.size*s;sx.shadowOffsetX=W*3;sx.drawImage(inv,-W*3,0);}
+    else src=layerCanvas(f,s,W,H,keep,null);
+    if(!src)continue;rctx(c);compose(c,src,f);const x=rctx(c);x.globalCompositeOperation="destination-in";x.drawImage(keep,0,0);x.globalCompositeOperation="source-over";}
+}
 function compose(dst,src,l){const x=dst.getContext("2d");x.save();x.globalAlpha=l.op/100;x.globalCompositeOperation=l.blend;x.drawImage(src,0,0);x.restore();}
 function render(v,s=1,opt={}){
   const P=PRE[v.kind],W=Math.round(P.w*s),H=Math.round(P.h*s);
   const ls=v.layers.filter(l=>l.vis),ci=ls.findIndex(l=>l.type==="contour"),ctr=ci>=0?ls[ci]:null;
   let acc=mk(W,H);const fronts=[];
   const below=ci<0?ls:ls.slice(0,ci),above=ci<0?[]:ls.slice(ci+1);
-  for(const l of below){const c=layerCanvas(l,s,W,H,acc,ctr);if(!c)continue;applyLM(c,l,W,H);
+  for(const l of below){const c=layerCanvas(l,s,W,H,acc,ctr);if(!c)continue;applyFxs(c,l,s,W,H);applyLM(c,l,W,H);
     if(ctr&&l.type==="image"&&l.mask){const M=maskOf(l,false);if(M){const f=mk(W,H),fx=f.getContext("2d");fx.drawImage(c,0,0);fx.globalCompositeOperation="destination-in";fx.drawImage(M,0,0,W,H);fronts.push([f,l]);const cx=rctx(c);cx.globalCompositeOperation="destination-out";cx.drawImage(M,0,0,W,H);}}
     compose(acc,c,l);}
   if(ctr){const out=mk(W,H),o=out.getContext("2d"),bw=ctr.w*s,rad=ctr.r*s;
-    if(bw){o.save();o.globalAlpha=ctr.op/100;if(ctr.grad){const g=o.createLinearGradient(0,0,W,H);g.addColorStop(0,ctr.c1);g.addColorStop(1,ctr.c2);o.fillStyle=g;}else o.fillStyle=ctr.c1;o.fillRect(0,0,W,H);o.restore();}
+    if(bw){const bc=mk(W,H),bx=bc.getContext("2d");if(ctr.grad){const g=bx.createLinearGradient(0,0,W,H);g.addColorStop(0,ctr.c1);g.addColorStop(1,ctr.c2);bx.fillStyle=g;}else bx.fillStyle=ctr.c1;bx.fillRect(0,0,W,H);applyLM(bc,ctr,W,H);o.save();o.globalAlpha=ctr.op/100;o.drawImage(bc,0,0);o.restore();}
     o.save();rr(o,bw,bw,W-2*bw,H-2*bw,rad);o.clip();o.drawImage(acc,0,0);o.restore();
     fronts.forEach(([f,l])=>compose(out,f,l));acc=out;}
-  for(const l of above){const c=layerCanvas(l,s,W,H,acc,ctr);if(c){applyLM(c,l,W,H);compose(acc,c,l);}}
+  for(const l of above){const c=layerCanvas(l,s,W,H,acc,ctr);if(c){applyFxs(c,l,s,W,H);applyLM(c,l,W,H);compose(acc,c,l);}}
   if(opt.maskOf){const M=maskOf(opt.maskOf,false);if(M){const t=mk(W,H),tx=t.getContext("2d");tx.drawImage(M,0,0,W,H);tx.globalCompositeOperation="source-in";tx.fillStyle="rgba(255,60,60,.45)";tx.fillRect(0,0,W,H);acc.getContext("2d").drawImage(t,0,0);}}
   if(opt.lmaskOf){const M=lmaskOf(opt.lmaskOf,false);if(M){const t=mk(W,H),tx=t.getContext("2d");tx.fillStyle="rgba(255,60,60,.45)";tx.fillRect(0,0,W,H);tx.globalCompositeOperation="destination-out";tx.drawImage(M,0,0,W,H);acc.getContext("2d").drawImage(t,0,0);}}
   return acc;
@@ -506,7 +543,8 @@ const sub=l=>l.type==="image"?(lib.get(l.img)?"Desgaste "+l.wear+"%":"Imagen fal
 function propHTML(l){
   const list=l.type==="fx"?FXP[l.fx]:PROPS[l.type];
   const I=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
-  let h=`<div class="ptop">${l.type!=="contour"?`<button class="ib" data-act="lmask" title="${l.lmask?"Editar":"Agregar"} máscara de capa" aria-label="Máscara de capa">${I('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/>')}</button>`:""}<button class="ib" data-act="dup" title="Duplicar capa" aria-label="Duplicar capa">${I('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>')}</button><button class="ib del" data-act="del" title="Eliminar capa" aria-label="Eliminar capa">${I('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')}</button></div>`;
+  const ch=!!parentOf(l.id);
+  let h=`<div class="ptop">${ch?`<button class="ib" data-act="out" title="Sacar el efecto de la capa (pasa a afectar a todo lo de abajo)" aria-label="Sacar de la capa">${I('<path d="M12 19V5M5 12l7-7 7 7"/>')}</button>`:""}${!ch?`<button class="ib" data-act="lmask" title="${l.lmask?"Editar":"Agregar"} máscara de capa" aria-label="Máscara de capa">${I('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="4" fill="currentColor"/>')}</button>`:""}<button class="ib" data-act="dup" title="Duplicar capa" aria-label="Duplicar capa">${I('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>')}</button><button class="ib del" data-act="del" title="Eliminar capa" aria-label="Eliminar capa">${I('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>')}</button></div>`;
   if(l.type!=="contour")h+=`<label class="pf">Fusión<select data-p="blend">${BLENDS.map(([v,n])=>`<option value="${v}"${v===l.blend?" selected":""}>${n}</option>`).join("")}</select><span></span></label>`;
   h+=`<label class="pf">Opacidad<input type="range" min="0" max="100" data-p="op" value="${l.op}"><output>${l.op}%</output></label>`;
   for(const[k,lab,t,a,b,u,st]of list){
@@ -530,16 +568,19 @@ function propHTML(l){
   return h;
 }
 const eyeSVG=on=>on?`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`:`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/></svg>`;
+const TC={image:"#4fa3ff",text:"#f2c94c",bg:"#a07bff",contour:"#f2a43a",fx:"#5fd38d"};
+[["#tImg","image"],["#tTxt","text"],["#tBg","bg"],["#tBd","contour"],["#tFx","fx"]].forEach(([q,t])=>$(q).style.setProperty("--tc",TC[t]));
 function refreshLayers(){
   const ls=[...V().layers].reverse();
-  $("#lyr").innerHTML=ls.map(l=>`<div class="lrow${l.id===selId?" sel":""}${l.vis?"":" off"}" data-id="${l.id}" draggable="true"><div class="th"><canvas width="104" height="60"></canvas>${l.lmask?`<canvas class="mt${paint&&paint.id===l.id&&paint.kind==="lmask"?" edit":""}" width="60" height="60" title="Editar máscara" data-mt="${l.id}"></canvas>`:""}</div><div class="nm">${esc(l.name)}<small>${esc(sub(l)||"")}</small></div><button class="eye" data-eye="${l.id}" aria-label="${l.vis?"Ocultar":"Mostrar"} capa">${eyeSVG(l.vis)}</button></div>${l.id===selId?`<div class="props" data-for="${l.id}">${propHTML(l)}</div>`:""}`).join("");
+  const kid=(f,pl)=>`<div class="lrow child${f.id===selId?" sel":""}${f.vis&&pl.vis?"":" off"}" style="--tc:${TC.fx}" data-id="${f.id}" draggable="true" title="Efecto solo de «${esc(pl.name)}»"><span class="fxi">fx</span><div class="nm">${esc(f.name)}</div><button class="eye" data-eye="${f.id}" aria-label="${f.vis?"Ocultar":"Mostrar"} efecto">${eyeSVG(f.vis)}</button></div>${f.id===selId?`<div class="props childp" data-for="${f.id}">${propHTML(f)}</div>`:""}`;
+  $("#lyr").innerHTML=ls.map(l=>`<div class="lrow${l.id===selId?" sel":""}${l.vis?"":" off"}" style="--tc:${TC[l.type]}" data-id="${l.id}" draggable="true"${l.type==="fx"?' title="Arrastralo sobre una capa para aplicarlo solo a esa capa"':""}><div class="th"><canvas width="104" height="60"></canvas>${l.lmask?`<canvas class="mt${paint&&paint.id===l.id&&paint.kind==="lmask"?" edit":""}" width="60" height="60" title="Editar máscara" data-mt="${l.id}"></canvas>`:""}</div><div class="nm">${esc(l.name)}<small>${esc(sub(l)||"")}</small></div><button class="eye" data-eye="${l.id}" aria-label="${l.vis?"Ocultar":"Mostrar"} capa">${eyeSVG(l.vis)}</button></div>${l.id===selId?`<div class="props" data-for="${l.id}">${propHTML(l)}</div>`:""}${(l.fxs||[]).slice().reverse().map(f=>kid(f,l)).join("")}`).join("");
   thumbs(true);
 }
 let thT=0;
 function thumbs(now){clearTimeout(thT);thT=setTimeout(()=>{
   const v=V(),P=PRE[v.kind],ctr=v.layers.find(l=>l.type==="contour");
   document.querySelectorAll(".lrow canvas.mt").forEach(c=>{const l=layer(c.dataset.mt),M=l&&lmaskOf(l,false);if(!M)return;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,60,60);const k=Math.min(60/P.w,60/P.h),w=P.w*k,h=P.h*k,t=mk(w,h),tx=t.getContext("2d");tx.drawImage(M,0,0,w,h);tx.globalCompositeOperation="source-in";tx.fillStyle="#fff";tx.fillRect(0,0,w,h);x.drawImage(t,(60-w)/2,(60-h)/2);});
-  document.querySelectorAll(".lrow canvas:not(.mt)").forEach(c=>{const l=layer(c.closest(".lrow").dataset.id);if(!l)return;const x=c.getContext("2d");x.clearRect(0,0,104,60);
+  document.querySelectorAll(".lrow:not(.child) canvas:not(.mt)").forEach(c=>{const l=layer(c.closest(".lrow").dataset.id);if(!l)return;const x=c.getContext("2d");x.clearRect(0,0,104,60);
     const k=Math.min(104/P.w,60/P.h),w=P.w*k,h=P.h*k,ox=(104-w)/2,oy=(60-h)/2;
     if(l.type==="contour"){x.fillStyle=l.c1;x.fillRect(ox,oy,w,h);x.globalCompositeOperation="destination-out";rr(x,ox+Math.max(2,l.w*k),oy+Math.max(2,l.w*k),w-2*Math.max(2,l.w*k),h-2*Math.max(2,l.w*k),l.r*k);x.fill();x.globalCompositeOperation="source-over";return;}
     if(l.type==="text"){x.fillStyle=l.color;x.font=`800 30px "${l.font}"`;x.textAlign="center";x.textBaseline="middle";x.fillText("T",52,31);return;}
@@ -550,11 +591,12 @@ function thumbs(now){clearTimeout(thT);thT=setTimeout(()=>{
 $("#lyr").addEventListener("click",e=>{
   const eye=e.target.closest("[data-eye]");if(eye){const l=layer(eye.dataset.eye);l.vis=!l.vis;commit();refreshLayers();draw();return;}
   const act=e.target.closest("[data-act]");
-  if(act){const l=layer(selId),ls=V().layers,i=ls.indexOf(l),a=act.dataset.act;
+  if(act){const l=layer(selId),ls=listOf(l),i=ls.indexOf(l),a=act.dataset.act;
     if(a==="dup"){const c=JSON.parse(JSON.stringify(l));c.id=uid();c.name=l.name+" copia";if(c.x!=null){c.x+=12;c.y+=12;}ls.splice(i+1,0,c);selId=c.id;}
     else if(a==="del"){ls.splice(i,1);selId=null;}
     else if(a==="fill"||a==="fit80"){const c=lib.get(l.img)?.canvas,P=PRE[V().kind];if(c){l.sc=a==="fill"?Math.max(P.w/c.width,P.h/c.height):fitSc(l.img,V().kind);l.x=P.w/2;l.y=P.h/2;}}
     else if(a==="rot0"){l.rot=0;}
+    else if(a==="out"){const pl=parentOf(l.id);ls.splice(i,1);const L2=V().layers;L2.splice(L2.indexOf(pl)+1,0,l);}
     else if(a==="seed"){l.seed=1+Math.floor(Math.random()*9999);}
     else if(a==="mask"){startPaint(l,"front");return;}
     else if(a==="lmask"){startPaint(l,"lmask");return;}
@@ -570,10 +612,19 @@ $("#lyr").addEventListener("input",e=>{const k=e.target.dataset.p;if(!k)return;c
 $("#lyr").addEventListener("change",e=>{if(!e.target.dataset.p)return;commit();if(["bt","grad","img","rep"].includes(e.target.dataset.p))refreshLayers();});
 let dragRow=null;
 $("#lyr").addEventListener("dragstart",e=>{const r=e.target.closest(".lrow");if(!r)return;dragRow=r.dataset.id;e.dataTransfer.effectAllowed="move";});
-$("#lyr").addEventListener("dragover",e=>{const r=e.target.closest(".lrow");if(!r||!dragRow)return;e.preventDefault();document.querySelectorAll(".lrow.drop").forEach(x=>x.classList.remove("drop"));r.classList.add("drop");});
-$("#lyr").addEventListener("drop",e=>{const r=e.target.closest(".lrow");if(!r||!dragRow)return;e.preventDefault();const ls=V().layers,a=layer(dragRow),b=layer(r.dataset.id);
-  if(a&&b&&a!==b){ls.splice(ls.indexOf(a),1);ls.splice(ls.indexOf(b)+1,0,a);commit();}dragRow=null;refreshLayers();draw();});
-$("#lyr").addEventListener("dragend",()=>{dragRow=null;document.querySelectorAll(".lrow.drop").forEach(x=>x.classList.remove("drop"));});
+const canNest=(a,b)=>a&&b&&a.type==="fx"&&b.type!=="fx"&&b.type!=="contour"&&!parentOf(b.id);
+const dropMode=(e,r)=>{const a=layer(dragRow),b=layer(r.dataset.id);if(!canNest(a,b))return"line";const q=r.getBoundingClientRect(),t=(e.clientY-q.top)/q.height;return t>.25&&t<.75?"in":"line";};
+const clearDrop=()=>document.querySelectorAll(".lrow.drop,.lrow.dropin").forEach(x=>x.classList.remove("drop","dropin"));
+$("#lyr").addEventListener("dragover",e=>{const r=e.target.closest(".lrow");if(!r||!dragRow)return;e.preventDefault();clearDrop();r.classList.add(dropMode(e,r)==="in"?"dropin":"drop");});
+$("#lyr").addEventListener("drop",e=>{const r=e.target.closest(".lrow");if(!r||!dragRow)return;e.preventDefault();const a=layer(dragRow),b=layer(r.dataset.id),mode=dropMode(e,r);
+  if(a&&b&&a!==b&&!(a.fxs&&a.fxs.includes(b))){const from=listOf(a);from.splice(from.indexOf(a),1);
+    if(mode==="in"){(b.fxs||(b.fxs=[])).push(a);}
+    else{const pb=parentOf(b.id);
+      if(pb&&a.type==="fx"){pb.fxs.splice(pb.fxs.indexOf(b)+1,0,a);}
+      else{const t=pb||b,L2=V().layers;L2.splice(L2.indexOf(t)+1,0,a);}}
+    selId=a.id;commit();}
+  dragRow=null;clearDrop();refreshLayers();draw();});
+$("#lyr").addEventListener("dragend",()=>{dragRow=null;clearDrop();});
 
 /* pintar máscara */
 function startPaint(l,kind){
@@ -599,7 +650,7 @@ $("#pRm").onclick=()=>{const l=layer(paint.id);l.lmask="";lmasks.delete(l.id);en
 $("#pDone").onclick=endPaint;
 
 /* ---------- herramientas ---------- */
-function insert(l,bottom){const ls=V().layers,s=selId&&layer(selId);
+function insert(l,bottom){const ls=V().layers,s0=selId&&layer(selId),s=s0&&(parentOf(s0.id)||s0);
   if(bottom&&!s)ls.unshift(l);else if(s)ls.splice(ls.indexOf(s)+1,0,l);else ls.push(l);
   selId=l.id;commit();refreshLayers();draw();}
 $("#tImg").onclick=()=>$("#up").click();
@@ -618,7 +669,7 @@ async function ingest(file,name){
     if(s&&s.type==="image"&&s.img===SAMPLE){s.img=k;s.name=name;s.sc=fitSc(k,V().kind);s.x=P.w/2;s.y=P.h/2;commit();}
     else if(E.alpha)insert(L.image({img:k,name,x:P.w/2,y:P.h/2,sc:fitSc(k,V().kind)}));
     else{const c=E.canvas,ls=V().layers,nl=L.image({img:k,name,x:P.w/2,y:P.h/2,sc:Math.max(P.w/c.width,P.h/c.height),sh:0});let i=0;while(i<ls.length&&ls[i].type==="bg")i++;ls.splice(i,0,nl);selId=nl.id;commit();refreshLayers();draw();}
-    driveUpload(file,name);
+    E.blob=file;driveUpload(file,name).then(id=>{if(id)E.driveId=id;});
   }catch(err){toast("No se pudo abrir "+name+": "+err.message);}
 }
 $("#up").onchange=async e=>{for(const f of e.target.files)await ingest(f,f.name);e.target.value="";refreshLayers();draw();};
@@ -635,7 +686,7 @@ document.addEventListener("keydown",e=>{
   if(mod&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();return;}
   if(mod&&e.key.toLowerCase()==="y"){e.preventDefault();redo();return;}
   const l=selId&&layer(selId);if(!l)return;
-  if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();V().layers.splice(V().layers.indexOf(l),1);selId=null;commit();refreshLayers();draw();}
+  if(e.key==="Delete"||e.key==="Backspace"){e.preventDefault();const ls=listOf(l);ls.splice(ls.indexOf(l),1);selId=null;commit();refreshLayers();draw();}
   else if(e.key==="Escape"){selId=null;refreshLayers();draw();}
   else if(e.key.startsWith("Arrow")&&l.x!=null){e.preventDefault();const d=e.shiftKey?10:1;if(e.key==="ArrowLeft")l.x-=d;if(e.key==="ArrowRight")l.x+=d;if(e.key==="ArrowUp")l.y-=d;if(e.key==="ArrowDown")l.y+=d;draw();clearTimeout(l._t);l._t=setTimeout(commit,400);}
 });
@@ -667,7 +718,7 @@ function loadGIS(){return new Promise((ok,ko)=>{if(window.google?.accounts?.oaut
 function getToken(prompt){return new Promise((ok,ko)=>{gClient.callback=r=>{if(r.error)return ko(new Error(r.error));gTok=r.access_token;setTimeout(()=>gTok=null,(r.expires_in-60)*1000);ok(gTok);};gClient.requestAccessToken({prompt});});}
 $("#gConnect").onclick=async()=>{const id=gid.value.trim();if(!id)return toast("Pegá primero tu Client ID de Google");
   try{gState("Conectando…");await loadGIS();gClient=google.accounts.oauth2.initTokenClient({client_id:id,scope:"https://www.googleapis.com/auth/drive.file",callback:()=>{}});
-    await getToken("consent");await folder();gState("Conectado · carpeta CS2 thumbs");toast("Drive conectado");}
+    await getToken("consent");await folder();gState("Conectado · carpeta CS2 thumbs");toast("Drive conectado");if($("#proj").open)openProj();}
   catch(e){gState("Sin conectar");toast("No se pudo conectar: "+e.message);}};
 async function gfetch(url,opt={},retry=true){if(!gTok)await getToken("");
   const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:"Bearer "+gTok}});
@@ -675,10 +726,90 @@ async function gfetch(url,opt={},retry=true){if(!gTok)await getToken("");
 async function folder(){if(gFolder)return gFolder;const q=encodeURIComponent("name='CS2 thumbs' and mimeType='application/vnd.google-apps.folder' and trashed=false");
   const l=await gfetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`);if(l.files?.length)return gFolder=l.files[0].id;
   const c=await gfetch("https://www.googleapis.com/drive/v3/files",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:"CS2 thumbs",mimeType:"application/vnd.google-apps.folder"})});return gFolder=c.id;}
-async function driveUpload(blob,name){if(inFrame||!gClient)return false;
-  try{const fd=new FormData(),parent=await folder();fd.append("metadata",new Blob([JSON.stringify({name,parents:[parent]})],{type:"application/json"}));fd.append("file",blob,name);
-    await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",body:fd});return true;}
-  catch(e){toast("No se subió a Drive: "+e.message);return false;}}
+const subF={};
+async function sub2(name){if(subF[name])return subF[name];const root=await folder();
+  const q=encodeURIComponent(`name='${name}' and '${root}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+  const l=await gfetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`);if(l.files?.length)return subF[name]=l.files[0].id;
+  const c=await gfetch("https://www.googleapis.com/drive/v3/files",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,parents:[root],mimeType:"application/vnd.google-apps.folder"})});return subF[name]=c.id;}
+async function gblob(id,retry=true){if(!gTok)await getToken("");const r=await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`,{headers:{Authorization:"Bearer "+gTok}});
+  if(r.status===401&&retry){gTok=null;return gblob(id,false);}if(!r.ok)throw new Error("Drive respondió "+r.status);return r.blob();}
+async function driveUpload(blob,name,folderName="Imágenes"){if(inFrame||!gClient)return null;
+  try{const fd=new FormData(),parent=folderName?await sub2(folderName):await folder();fd.append("metadata",new Blob([JSON.stringify({name,parents:[parent]})],{type:"application/json"}));fd.append("file",blob,name);
+    const r=await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",body:fd});return r.id;}
+  catch(e){toast("No se subió a Drive: "+e.message);return null;}}
+
+/* ---------- proyectos: Drive o este navegador ---------- */
+let projName=store.get("cs2t-proj")||"";
+const setProjLbl=()=>{$("#projLbl").textContent=projName||"Proyectos";};setProjLbl();
+const useDrive=()=>!inFrame&&!!gClient;
+let idbP=null;
+function idb(){return idbP||(idbP=new Promise((ok,ko)=>{const r=indexedDB.open("cs2thumbs",1);r.onupgradeneeded=()=>{r.result.createObjectStore("projects",{keyPath:"name"});r.result.createObjectStore("images");};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);}));}
+const tx=async(st,mode,fn)=>{const db=await idb();return new Promise((ok,ko)=>{const t=db.transaction(st,mode),o=t.objectStore(st),r=fn(o);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>ko(t.error);});};
+const usedImgs=()=>{const k=new Set();views.forEach(v=>v.layers.forEach(l=>{if(l.img&&l.img!==SAMPLE&&lib.get(l.img))k.add(l.img);}));return[...k];};
+async function blobFor(key){const E=lib.get(key);if(!E.blob)E.blob=await blobOf(E.canvas);return E.blob;}
+function projThumb(){const v=V(),r=render(v,320/PRE[v.kind].w);return r.toDataURL("image/jpeg",.8);}
+async function saveProject(){
+  const name=$("#projName").value.trim();if(!name)return toast("Poné un nombre para el proyecto");
+  const keys=usedImgs(),p={v:1,name,date:Date.now(),views,thumb:projThumb(),images:[]};
+  $("#projSave").disabled=true;
+  try{
+    if(useDrive()){
+      for(const k of keys){const E=lib.get(k);if(!E.driveId){E.driveId=await driveUpload(await blobFor(k),E.name);if(!E.driveId)throw new Error("no se pudo subir "+E.name);}p.images.push({key:k,name:E.name,driveId:E.driveId});}
+      const pf=await sub2("Proyectos"),fname=name+".cs2t.json",q=encodeURIComponent(`name='${fname.replace(/'/g,"\\'")}' and '${pf}' in parents and trashed=false`);
+      const ex=await gfetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id)`),body=JSON.stringify(p);
+      if(ex.files?.length)await gfetch(`https://www.googleapis.com/upload/drive/v3/files/${ex.files[0].id}?uploadType=media`,{method:"PATCH",headers:{"Content-Type":"application/json"},body});
+      else{const fd=new FormData();fd.append("metadata",new Blob([JSON.stringify({name:fname,parents:[pf],mimeType:"application/json"})],{type:"application/json"}));fd.append("file",new Blob([body],{type:"application/json"}));
+        await gfetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",body:fd});}
+    }else{
+      for(const k of keys){const E=lib.get(k),b=await blobFor(k);await tx("images","readwrite",o=>o.put({blob:b,name:E.name},k));p.images.push({key:k,name:E.name});}
+      await tx("projects","readwrite",o=>o.put(p));
+    }
+    projName=name;store.set("cs2t-proj",name);setProjLbl();toast("Proyecto guardado"+(useDrive()?" en Drive":""));openProj();
+  }catch(e){toast("No se pudo guardar: "+e.message);}
+  finally{$("#projSave").disabled=false;}
+}
+async function listProjects(){
+  if(useDrive()){const pf=await sub2("Proyectos"),q=encodeURIComponent(`'${pf}' in parents and trashed=false and name contains '.cs2t.json'`);
+    const l=await gfetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc&pageSize=60`);
+    return(l.files||[]).map(f=>({id:f.id,name:f.name.replace(/\.cs2t\.json$/,""),date:Date.parse(f.modifiedTime)}));}
+  const all=await tx("projects","readonly",o=>o.getAll());return(all||[]).sort((a,b)=>b.date-a.date).map(p=>({id:p.name,name:p.name,date:p.date,thumb:p.thumb}));
+}
+const thumbCache=new Map();
+async function openProj(){
+  if(!$("#proj").open)$("#proj").showModal();
+  $("#projName").value=projName;
+  $("#projSrc").textContent=useDrive()?"Se guardan en tu Google Drive, en CS2 thumbs › Proyectos (las imágenes en CS2 thumbs › Imágenes).":inFrame?"Dentro de Claude los proyectos se guardan en este navegador. En la versión de Cloudflare podés guardarlos en Google Drive.":"Se guardan en este navegador. Conectá Drive para tenerlos en tu Google Drive.";
+  $("#projDrive").hidden=inFrame||useDrive();
+  const box=$("#projList");box.innerHTML=`<p class="note">Cargando…</p>`;
+  try{const ps=await listProjects();
+    if(!ps.length){box.innerHTML=`<p class="note">Todavía no hay proyectos guardados.</p>`;return;}
+    box.innerHTML=ps.map(p=>`<div class="pcard${p.name===projName?" cur":""}" data-pid="${esc(p.id)}"><div class="ph"></div><b></b><small>${new Date(p.date).toLocaleString("es-AR",{dateStyle:"short",timeStyle:"short"})}</small><div class="acts"><button data-open="${esc(p.id)}">Abrir</button><button data-del="${esc(p.id)}">Borrar</button></div></div>`).join("");
+    ps.forEach((p,i)=>{const card=box.children[i];card.querySelector("b").textContent=p.name;
+      const setT=t=>{if(!t)return;const im=new Image();im.src=t;im.alt="";card.querySelector(".ph").replaceWith(im);};
+      if(p.thumb)setT(p.thumb);else if(useDrive()){const ck=p.id+p.date;if(thumbCache.has(ck))setT(thumbCache.get(ck));else gfetch(`https://www.googleapis.com/drive/v3/files/${p.id}?alt=media`).then(j=>{thumbCache.set(ck,j.thumb);setT(j.thumb);}).catch(()=>{});}});
+  }catch(e){box.innerHTML="";const n=document.createElement("p");n.className="note";n.textContent="No se pudo leer la lista: "+e.message;box.appendChild(n);}
+}
+async function loadProject(id){
+  try{toast("Abriendo…");let p;
+    if(useDrive()){p=await gfetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);
+      for(const im of p.images){if(lib.get(im.key))continue;const b=await gblob(im.driveId);addLib(im.name,await loadFile(new File([b],im.name)),im.key,b,im.driveId);}}
+    else{p=await tx("projects","readonly",o=>o.get(id));
+      for(const im of p.images){if(lib.get(im.key))continue;const r=await tx("images","readonly",o=>o.get(im.key));if(r)addLib(im.name,await loadFile(new File([r.blob],im.name)),im.key,r.blob);}}
+    views=p.views;views.forEach(v=>v.layers.forEach(l=>{if(l.img&&!lib.get(l.img)){if(l.type==="image")l.img=SAMPLE;else l.img="";}}));
+    projName=p.name;store.set("cs2t-proj",projName);setProjLbl();hist=[snap()];hi=0;persist();
+    $("#proj").close();showTab(tab);toast("Proyecto «"+p.name+"» abierto");
+  }catch(e){toast("No se pudo abrir: "+e.message);}
+}
+$("#projList").addEventListener("click",async e=>{const o=e.target.closest("[data-open]"),d=e.target.closest("[data-del]");
+  if(o)return loadProject(o.dataset.open);
+  if(d){const b=d;if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="¿Seguro?";setTimeout(()=>{b.dataset.sure="";b.textContent="Borrar";},2500);return;}
+    try{if(useDrive())await gfetch(`https://www.googleapis.com/drive/v3/files/${d.dataset.del}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({trashed:true})});
+      else await tx("projects","readwrite",o=>o.delete(d.dataset.del));toast(useDrive()?"Enviado a la papelera de Drive":"Proyecto borrado");openProj();}catch(err){toast("No se pudo borrar: "+err.message);}}
+});
+$("#tProj").onclick=openProj;$("#projClose").onclick=()=>$("#proj").close();$("#projSave").onclick=saveProject;
+$("#projDrive").onclick=()=>$("#gConnect").click();
+$("#projNew").onclick=()=>{projName="";store.set("cs2t-proj","");setProjLbl();views=defaults();hist=[snap()];hi=0;persist();$("#proj").close();showTab(tab);toast("Proyecto nuevo");};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();if(projName){$("#projName").value=projName;saveProject();}else openProj();}});
 
 /* ---------- exportar ---------- */
 let DL=null;
@@ -691,7 +822,7 @@ function fallback(list){$("#dlgMsg").textContent="Las descargas no están dispon
 async function saveFile(filename,data){try{await DL.save({filename,data});toast("Guardado: "+filename);}
   catch(e){if(e.code==="declined")toast("Descarga cancelada");else if(e.code==="rate_limited")toast("Esperá un momento y probá de nuevo");else toast("No se pudo guardar ("+(e.code||e.message)+")");}}
 const sc=()=>$("#x2").checked?2:1;
-const toDrive=async pairs=>{if(!inFrame&&gClient&&$("#gExports").checked){let ok=0;for(const[n,b]of pairs)if(await driveUpload(b,n))ok++;if(ok)toast(`Subidas a Drive: ${ok}`);}};
+const toDrive=async pairs=>{if(!inFrame&&gClient&&$("#gExports").checked){let ok=0;for(const[n,b]of pairs)if(await driveUpload(b,n,"Exportaciones"))ok++;if(ok)toast(`Subidas a Drive: ${ok}`);}};
 $("#expOne").onclick=async()=>{const c=render(V(),sc());if(!DL)return fallback([c]);const b=await blobOf(c),n=nameOf(cur);await saveFile(n,b);toDrive([[n,b]]);};
 $("#expAll").onclick=async()=>{const tv=tabViews(),cs=tv.map(([v])=>render(v,sc()));if(!DL)return fallback(cs);
   const pairs=[];for(let j=0;j<cs.length;j++)pairs.push([nameOf(tv[j][1]),await blobOf(cs[j])]);
