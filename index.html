@@ -6,6 +6,7 @@
 <title>CS2 thumbs</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23121820%22/%3E%3Crect%20x%3D%228%22%20y%3D%2214%22%20width%3D%2248%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22%23f2a43a%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2218%22%20width%3D%2240%22%20height%3D%2228%22%20rx%3D%224%22%20fill%3D%22%23c4302a%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2211%22%20fill%3D%22%23f4efe6%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%228.5%22%20fill%3D%22%232d5bd6%22/%3E%3Cpath%20d%3D%22M32%2025.5l1.9%204.2%204.6.4-3.5%203%201.1%204.5-4.1-2.4-4.1%202.4%201.1-4.5-3.5-3%204.6-.4z%22%20fill%3D%22%23f2a43a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ultra&family=Bevan&family=Orelega+One&family=Scope+One&family=Playfair+Display:wght@800&family=DM+Serif+Display&family=Cormorant+Garamond:wght@700&family=Jua&family=Bagel+Fat+One&family=Poiret+One&family=Gabarito:wght@800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@600;800&family=Anton&family=Bebas+Neue&family=Oswald:wght@500;700&family=Russo+One&family=Permanent+Marker&family=Inter:wght@800&display=swap" rel="stylesheet">
 <style>
 /*
@@ -49,9 +50,19 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 #cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .zoom{position:absolute;right:10px;top:10px;display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;z-index:2}
 .zoom button{min-height:30px;border:0;border-radius:0;padding:0 10px;font-size:13px;background:var(--panel)}
-#paintBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;box-shadow:0 6px 20px #0009;z-index:3}
+#paintBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;box-shadow:0 6px 20px #0009;z-index:3}
 #paintBar.show{display:flex}
-#paintBar input[type=range]{width:110px}
+#paintBar input[type=range]{width:96px}
+.pseg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.pb{min-height:34px;width:38px;padding:0;border:0;border-radius:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.pb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pb:hover{background:#2c3d54}
+#paintBar label{display:flex;gap:6px;align-items:center;margin:0}
+#paintBar output{min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ftags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
+.ftags button{min-height:26px;padding:0 9px;font-size:12px;border-radius:13px}
+.flist{display:grid;gap:4px;max-height:176px;overflow:auto;margin-bottom:8px;padding-right:2px}
+.flist button{text-align:left;font-size:19px;min-height:36px;background:#111821;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hint{text-align:center;color:var(--mute);font-size:12px;padding:4px 8px 6px}
 .views{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-bottom:2px}.views>button:not(.vthumb){flex:none;white-space:nowrap}
 .vthumb{flex:none;border:2px solid transparent;border-radius:4px;padding:0;background:none;cursor:pointer}
@@ -141,10 +152,12 @@ dialog img{max-width:100%;display:block;margin:10px 0}
   <section class="stage">
     <div class="canvasWrap" id="wrap">
       <div id="paintBar">
-        <button id="pPaint" class="on2">Pintar</button><button id="pErase">Borrar</button>
-        <label class="note" style="display:flex;gap:6px;align-items:center;margin:0">Pincel <input type="range" id="brush" min="4" max="200" value="40"></label>
-        <label class="note" style="display:flex;gap:6px;align-items:center;margin:0">Dureza <input type="range" id="hard" min="0" max="100" value="80"></label>
-        <button id="pAll">Todo</button><button id="pClear">Limpiar</button><button id="pInv" hidden>Invertir</button><button id="pRm" hidden>Quitar máscara</button><button id="pDone" class="cta">Listo</button>
+        <div class="pseg"><button id="tBrush" class="pb on2" title="Pincel (B)" aria-label="Pincel"><svg viewBox="0 0 24 24"><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L11 15.8l-3-3z"/><path d="M8 12.8c-2 0-3.5 1.6-3.5 3.6 0 1.4-.8 2.6-2 3.1 1 .9 2.4 1.5 4 1.5 2.6 0 4.5-2 4.5-4.6"/></svg></button><button id="tLasso" class="pb" title="Lazo (L)" aria-label="Lazo"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="9" rx="8" ry="5.5" stroke-dasharray="3 2.5"/><path d="M8 14c-1.5 1-2 2.5-1 4s3 1.5 3 3"/></svg></button></div>
+        <div class="pseg"><button id="pPaint" class="pb" aria-label="Mostrar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></button><button id="pErase" class="pb" aria-label="Ocultar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg></button></div>
+        <label class="note bopt" title="Tamaño del pincel ( [ y ] )"><svg width="16" height="16" style="stroke:currentColor;fill:none;stroke-width:1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg><input type="range" id="brush" min="4" max="300" value="40"><output id="brushO">40</output></label>
+        <label class="note" title="Dureza del borde (también suaviza el lazo)">Dureza <input type="range" id="hard" min="0" max="100" value="80"></label>
+        <div class="pseg"><button id="pAll" class="pb" title="Mostrar todo" aria-label="Mostrar todo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="currentColor"/></svg></button><button id="pClear" class="pb" title="Ocultar todo" aria-label="Ocultar todo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></button><button id="pInv" class="pb" title="Invertir máscara" aria-label="Invertir máscara"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 20 20 4V20z" fill="currentColor"/></svg></button><button id="pRm" class="pb" title="Quitar máscara" aria-label="Quitar máscara"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
+        <button id="pDone" class="cta" style="min-height:34px">Listo</button>
       </div>
       <div class="zoom" role="group" aria-label="Zoom de la vista previa"><button id="z0">0,5×</button><button id="z1">1×</button><button id="z2">2×</button></div>
       <div class="scroller" id="scroller"><canvas id="cv"></canvas></div>
@@ -283,7 +296,7 @@ function defaults(){
 let views=store.get("cs2t-v2");
 let tab=location.hash==="#slider"?"slider":"header";
 const curBy=store.get("cs2t-cur")||{};
-let cur=0,selId=null,paint=null;
+let cur=0,selId=null,paint=null,collapsed=false,paintTool="brush",curPt=null;
 const V=()=>views[cur];
 const layer=id=>{for(const l of V().layers){if(l.id===id)return l;if(l.fxs)for(const f of l.fxs)if(f.id===id)return f;}return null;};
 const parentOf=id=>V().layers.find(l=>l.fxs&&l.fxs.some(f=>f.id===id))||null;
@@ -356,7 +369,7 @@ function noiseTex(W,H){const k=W+"x"+H;if(noiseCache.has(k))return noiseCache.ge
   for(let i=0;i<id.data.length;i+=4){const v=r()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}
   x.putImageData(id,0,0);noiseCache.set(k,c);return c;}
 const mctx=mk(2,2).getContext("2d");
-const tFont=(l,s)=>`800 ${l.size*s}px "${l.font}",sans-serif`;
+const tFont=(l,s)=>`${fw(l.font)} ${l.size*s}px "${l.font}",sans-serif`;
 function geom(l){ // caja del objeto en coordenadas del documento (1×)
   if(l.type==="image"){const c=lib.get(l.img)?.canvas;if(!c)return null;return{cx:l.x,cy:l.y,w:c.width*l.sc,h:c.height*l.sc,rot:l.rot};}
   if(l.type==="text"){mctx.font=tFont(l,1);if("letterSpacing"in mctx)mctx.letterSpacing=l.ls+"px";const m=mctx.measureText(l.str||" ");return{cx:l.x,cy:l.y,w:Math.max(10,m.width),h:l.size*1.05,rot:l.rot};}
@@ -387,7 +400,7 @@ function layerCanvas(l,s,W,H,acc,ctr){
     if(!l.str)return null;x.translate(l.x*s,l.y*s);x.rotate(l.rot*Math.PI/180);
     x.font=tFont(l,s);x.textAlign="center";x.textBaseline="middle";x.fillStyle=l.color;if("letterSpacing"in x)x.letterSpacing=l.ls*s+"px";x.fillText(l.str,0,0);
   }else if(l.type==="fx"){
-    if(l.fx==="noise")x.drawImage(noiseTex(W,H),0,0);
+    if(l.fx==="noise"){const n=noiseTex(Math.max(1,Math.round(W/s)),Math.max(1,Math.round(H/s)));x.imageSmoothingEnabled=false;x.drawImage(n,0,0,W,H);x.imageSmoothingEnabled=true;} // grano en píxeles del documento: igual en vista previa y exportado
     else if(l.fx==="inner"){const bw=(ctr?ctr.w:0)*s,rad=(ctr?ctr.r:0)*s;x.save();x.beginPath();x.rect(0,0,W,H);x.clip();
       x.shadowColor=l.color;x.shadowBlur=l.size*s;x.shadowOffsetX=W*3;x.beginPath();x.rect(-W*4,-H,W*3,H*3);
       if(x.roundRect)x.roundRect(-W*3+bw,bw,W-2*bw,H-2*bw,rad);else x.rect(-W*3+bw,bw,W-2*bw,H-2*bw);x.fillStyle="#000";x.fill("evenodd");x.restore();}
@@ -458,7 +471,7 @@ const org=()=>{const P=PRE[V().kind];return[cw/2-P.w*zoom/2+panX,ch/2-P.h*zoom/2
 const fpx=()=>1/zoom;
 function fitCanvas(){
   const r=$("#scroller").getBoundingClientRect();dpr=window.devicePixelRatio||1;cw=Math.max(50,r.width);ch=Math.max(50,r.height);
-  ps=clamp(Math.round(zoom*dpr*2)/2,.5,3);
+  ps=$("#x2").checked?2:1; // la vista previa se calcula a la misma resolución que el exportado
   ZOOMS.forEach((z,i)=>$("#z"+i).classList.toggle("on2",z===zoom));
 }
 function autoZoom(){fitCanvas();const P=PRE[V().kind];zoom=[...ZOOMS].reverse().find(z=>P.w*z<=cw-40&&P.h*z<=ch-40)||.5;panX=panY=0;}
@@ -490,7 +503,12 @@ function handles(l){ // [{id,x,y,kind}] en coords de documento
   return[];
 }
 function overlay(ctx){
-  const l=selId&&layer(selId);if(!l||paint||!l.vis)return;
+  if(paint){const[ox,oy]=org(),f=fpx();ctx.save();ctx.setTransform(dpr*zoom,0,0,dpr*zoom,ox*dpr,oy*dpr);
+    if(drag&&drag.mode==="lasso"&&drag.pts.length>1){ctx.lineWidth=1.5*f;ctx.setLineDash([5*f,4*f]);ctx.strokeStyle="#fff";ctx.beginPath();drag.pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.stroke();ctx.strokeStyle="#000";ctx.lineDashOffset=4.5*f;ctx.stroke();}
+    if(curPt&&paintTool==="brush"){const r=+$("#brush").value/2;ctx.setLineDash([]);ctx.lineWidth=1.5*f;ctx.strokeStyle="rgba(0,0,0,.8)";ctx.beginPath();ctx.arc(curPt[0],curPt[1],r,0,7);ctx.stroke();ctx.lineWidth=.8*f;ctx.strokeStyle="#fff";ctx.stroke();
+      ctx.fillStyle=paint.erase?"#ff6b5b":"#7dd87d";ctx.beginPath();ctx.arc(curPt[0],curPt[1],2*f,0,7);ctx.fill();}
+    ctx.restore();return;}
+  const l=selId&&layer(selId);if(!l||!l.vis)return;
   const P=PRE[V().kind],f=fpx(),S=ps;
   const[ox,oy]=org();ctx.save();ctx.setTransform(dpr*zoom,0,0,dpr*zoom,ox*dpr,oy*dpr);ctx.lineWidth=1.2*f;ctx.strokeStyle="#66c0f4";
   const hs=handles(l);
@@ -524,18 +542,19 @@ function hit(p){const ls=V().layers;for(let i=ls.length-1;i>=0;i--){const l=ls[i
 function stroke(l,a,b){const m=paint.kind==="lmask"?lmaskOf(l,true):maskOf(l,true),x=m.getContext("2d"),bs=+$("#brush").value,hd=+$("#hard").value/100;x.save();x.globalCompositeOperation=paint.erase?"destination-out":"source-over";x.strokeStyle="#fff";x.lineCap="round";x.lineWidth=bs*(hd<1?.75:1);if(hd<1)x.filter=`blur(${(1-hd)*bs/4}px)`;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0]+.01,b[1]);x.stroke();x.restore();}
 cv.addEventListener("pointerdown",e=>{
   const p=docPt(e);cv.setPointerCapture(e.pointerId);
-  if(paint){const l=layer(paint.id);drag={mode:"paint",l,last:p};stroke(l,p,p);draw();return;}
+  if(paint){const l=layer(paint.id);if(paintTool==="lasso"){drag={mode:"lasso",l,pts:[p]};return;}drag={mode:"paint",l,last:p};stroke(l,p,p);draw();return;}
   const P=PRE[V().kind],f=fpx(),sel=selId&&layer(selId);
   if(sel&&sel.vis){const h=handles(sel).find(h=>Math.hypot(h.x-p[0],h.y-p[1])<11*f);
     if(h){const g=geom(sel);drag={mode:"h",h:h.id,l:sel,p0:p,g,sc0:sel.sc,size0:sel.size,rot0:sel.rot};return;}}
   const t=hit(p);
-  if(t){selId=t.id;drag={mode:"move",l:t,p0:p,x0:t.x,y0:t.y};refreshLayers();draw();return;}
+  if(t){if(t.id!==selId)collapsed=false;selId=t.id;drag={mode:"move",l:t,p0:p,x0:t.x,y0:t.y};refreshLayers();draw();return;}
   if(sel&&sel.type==="bg"&&sel.bt==="img"){drag={mode:"pan",l:sel,p0:p,x0:sel.ox,y0:sel.oy};return;}
   selId=null;refreshLayers();draw();
 });
 cv.addEventListener("pointermove",e=>{
   if(!drag)return;const p=docPt(e),l=drag.l,P=PRE[V().kind];
-  if(drag.mode==="paint"){stroke(l,drag.last,p);drag.last=p;draw();return;}
+  if(drag.mode==="paint"){curPt=p;stroke(l,drag.last,p);drag.last=p;draw();return;}
+  if(drag.mode==="lasso"){curPt=p;drag.pts.push(p);draw();return;}
   if(drag.mode==="move"){l.x=drag.x0+p[0]-drag.p0[0];l.y=drag.y0+p[1]-drag.p0[1];}
   else if(drag.mode==="pan"){l.ox=drag.x0+p[0]-drag.p0[0];l.oy=drag.y0+p[1]-drag.p0[1];}
   else if(drag.mode==="h"){const h=drag.h,g=drag.g;
@@ -548,9 +567,12 @@ cv.addEventListener("pointermove",e=>{
   }
   draw();
 });
-const end=()=>{if(!drag)return;if(drag.mode==="paint"){paint.kind==="lmask"?saveLMask(drag.l):saveMask(drag.l);}drag=null;commit();refreshLayers();};
+const end=()=>{if(!drag)return;
+  if(drag.mode==="lasso"&&drag.pts.length>2){const m=pm(drag.l),x=m.getContext("2d"),hd=+$("#hard").value/100;x.save();x.globalCompositeOperation=paint.erase?"destination-out":"source-over";if(hd<1)x.filter=`blur(${(1-hd)*10}px)`;x.fillStyle="#fff";x.beginPath();drag.pts.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fill();x.restore();}
+  if(drag.mode==="paint"||drag.mode==="lasso"){paint.kind==="lmask"?saveLMask(drag.l):saveMask(drag.l);thumbs(true);}drag=null;commit();refreshLayers();};
 cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
-cv.addEventListener("pointermove",e=>{if(drag||paint){cv.style.cursor=paint?"crosshair":"grabbing";return;}
+cv.addEventListener("pointerleave",()=>{if(paint){curPt=null;draw();}});
+cv.addEventListener("pointermove",e=>{if(paint&&!drag){curPt=docPt(e);draw();}if(drag||paint){cv.style.cursor=paint?(paintTool==="brush"?"none":"crosshair"):"grabbing";return;}
   const p=docPt(e),sel=selId&&layer(selId),f=fpx();
   const h=sel&&sel.vis&&handles(sel).find(h=>Math.hypot(h.x-p[0],h.y-p[1])<11*f);
   cv.style.cursor=h?(h.id==="rot"?"alias":h.id[0]==="c"?"nwse-resize":"pointer"):hit(p)?"move":"default";});
@@ -564,7 +586,11 @@ const PROPS={
   fx:[]
 };
 const FXP={noise:[],inner:[["size","Tamaño","range",0,200,"px"],["color","Color","color"]],glow:[["color","Color","color"]],ab:[["amt","Desplazamiento","range",1,14,"px"]],blur:[["bm","Tipo","bm"],["amt","Intensidad","range",0,60,"px"],["ang","Ángulo","range",0,180,"°"],["focus","Zona nítida","check"]]};
-const FONTS=["Barlow Condensed","Oswald","Bebas Neue","Anton","Russo One","Inter","Permanent Marker"];
+const FONTS=[["Ultra","Fat",400],["Bevan","Fat",400],["Orelega One","Slab",400],["Scope One","Slab",400],["Playfair Display","Serif",800],["DM Serif Display","Serif",400],["Cormorant Garamond","Serif",700],
+  ["Barlow Condensed","Sans",800],["Oswald","Sans",700],["Bebas Neue","Sans",400],["Anton","Sans",400],["Russo One","Sans",400],["Inter","Sans",800],["Permanent Marker","Sans",400],
+  ["Jua","Rounded",400],["Bagel Fat One","Rounded",400],["Poiret One","Geometric",400],["Gabarito","Geometric",800]];
+const FTAGS=["Todas","Fat","Slab","Serif","Sans","Rounded","Geometric"];let fontTag="Todas";
+const fw=n=>(FONTS.find(f=>f[0]===n)||[0,0,800])[2];
 const sub=l=>l.type==="image"?(lib.get(l.img)?"Desgaste "+l.wear+"%":"Imagen faltante"):l.type==="text"?l.str:l.type==="bg"?({color:"Color plano",lin:"Degradado lineal",rad:"Degradado radial",img:"Imagen"}[l.bt]):l.type==="contour"?`${l.w} px · radio ${l.r}`:BLENDS.find(b=>b[0]===l.blend)[1];
 function propHTML(l){
   const list=l.type==="fx"?FXP[l.fx]:PROPS[l.type];
@@ -585,7 +611,7 @@ function propHTML(l){
     else if(t==="color")h+=`<label class="pf">${lab}<input type="color" data-p="${k}" value="${l[k]}"><span></span></label>`;
     else if(t==="text")h+=`<label class="pf">${lab}<input type="text" data-p="${k}" value="${esc(l[k])}"><span></span></label>`;
     else if(t==="check")h+=`<label class="pf">${lab}<input type="checkbox" data-p="${k}"${l[k]?" checked":""} style="width:20px;height:20px"><span></span></label>`;
-    else if(t==="font")h+=`<label class="pf">${lab}<select data-p="${k}">${FONTS.map(f=>`<option${f===l.font?" selected":""}>${f}</option>`).join("")}</select><span></span></label>`;
+    else if(t==="font")h+=`<div class="ftags">${FTAGS.map(t=>`<button data-ftag="${t}"${t===fontTag?' class="on2"':""}>${t}</button>`).join("")}</div><div class="flist">${FONTS.filter(f=>fontTag==="Todas"||f[1]===fontTag).map(([f,,w])=>`<button data-font="${f}"${f===l.font?' class="on2"':""} style="font-family:'${f}';font-weight:${w}">${f}</button>`).join("")}</div>`;
     else if(t==="bm"){if(true)h+=`<label class="pf">${lab}<select data-p="bm">${[["gauss","Gaussiano"],["bokeh","Bokeh"],["lin","Lineal (movimiento)"],["rad","Radial (zoom)"]].map(([v,n])=>`<option value="${v}"${v===l.bm?" selected":""}>${n}</option>`).join("")}</select><span></span></label>`;}
     else if(t==="bt")h+=`<label class="pf">${lab}<select data-p="bt">${[["color","Color plano"],["lin","Degradado lineal"],["rad","Degradado radial"],["img","Imagen"]].map(([v,n])=>`<option value="${v}"${v===l.bt?" selected":""}>${n}</option>`).join("")}</select><span></span></label>`;
     else if(t==="img")h+=`<label class="pf">${lab}<select data-p="${k}">${[...lib].map(([key,E])=>`<option value="${key}"${key===l[k]?" selected":""}>${esc(E.name)}</option>`).join("")}</select><span></span></label>`;
@@ -600,8 +626,8 @@ const TC={image:"#4fa3ff",text:"#f2c94c",bg:"#a07bff",contour:"#f2a43a",fx:"#5fd
 [["#tImg","image"],["#tTxt","text"],["#tBg","bg"],["#tBd","contour"],["#tFx","fx"]].forEach(([q,t])=>$(q).style.setProperty("--tc",TC[t]));
 function refreshLayers(){
   const ls=[...V().layers].reverse();
-  const kid=(f,pl)=>`<div class="lrow child${f.id===selId?" sel":""}${f.vis&&pl.vis?"":" off"}" style="--tc:${TC.fx}" data-id="${f.id}" draggable="true" title="Efecto solo de «${esc(pl.name)}»"><span class="fxi">fx</span><div class="nm">${esc(f.name)}</div><button class="eye" data-eye="${f.id}" aria-label="${f.vis?"Ocultar":"Mostrar"} efecto">${eyeSVG(f.vis)}</button></div>${f.id===selId?`<div class="props childp" data-for="${f.id}">${propHTML(f)}</div>`:""}`;
-  $("#lyr").innerHTML=ls.map(l=>`<div class="lrow${l.id===selId?" sel":""}${l.vis?"":" off"}" style="--tc:${TC[l.type]}" data-id="${l.id}" draggable="true"${l.type==="fx"?' title="Arrastralo sobre una capa para aplicarlo solo a esa capa"':""}><div class="th"><canvas width="104" height="60"></canvas>${l.lmask?`<canvas class="mt${paint&&paint.id===l.id&&paint.kind==="lmask"?" edit":""}" width="60" height="60" title="Editar máscara" data-mt="${l.id}"></canvas>`:""}</div><div class="nm">${esc(l.name)}<small>${esc(sub(l)||"")}</small></div><button class="eye" data-eye="${l.id}" aria-label="${l.vis?"Ocultar":"Mostrar"} capa">${eyeSVG(l.vis)}</button></div>${l.id===selId?`<div class="props" data-for="${l.id}">${propHTML(l)}</div>`:""}${(l.fxs||[]).slice().reverse().map(f=>kid(f,l)).join("")}`).join("");
+  const kid=(f,pl)=>`<div class="lrow child${f.id===selId?" sel":""}${f.vis&&pl.vis?"":" off"}" style="--tc:${TC.fx}" data-id="${f.id}" draggable="true" title="Efecto solo de «${esc(pl.name)}»"><span class="fxi">fx</span><div class="nm">${esc(f.name)}</div><button class="eye" data-eye="${f.id}" aria-label="${f.vis?"Ocultar":"Mostrar"} efecto">${eyeSVG(f.vis)}</button></div>${f.id===selId&&!collapsed?`<div class="props childp" data-for="${f.id}">${propHTML(f)}</div>`:""}`;
+  $("#lyr").innerHTML=ls.map(l=>`<div class="lrow${l.id===selId?" sel":""}${l.vis?"":" off"}" style="--tc:${TC[l.type]}" data-id="${l.id}" draggable="true"${l.type==="fx"?' title="Arrastralo sobre una capa para aplicarlo solo a esa capa"':""}><div class="th"><canvas width="104" height="60"></canvas>${l.lmask?`<canvas class="mt${paint&&paint.id===l.id&&paint.kind==="lmask"?" edit":""}" width="60" height="60" title="Editar máscara" data-mt="${l.id}"></canvas>`:""}</div><div class="nm">${esc(l.name)}<small>${esc(sub(l)||"")}</small></div><button class="eye" data-eye="${l.id}" aria-label="${l.vis?"Ocultar":"Mostrar"} capa">${eyeSVG(l.vis)}</button></div>${l.id===selId&&!collapsed?`<div class="props" data-for="${l.id}">${propHTML(l)}</div>`:""}${(l.fxs||[]).slice().reverse().map(f=>kid(f,l)).join("")}`).join("");
   thumbs(true);
 }
 let thT=0;
@@ -630,8 +656,10 @@ $("#lyr").addEventListener("click",e=>{
     else if(a==="mask"){startPaint(l,"front");return;}
     else if(a==="lmask"){startPaint(l,"lmask");return;}
     commit();refreshLayers();draw();return;}
+  const ft=e.target.closest("[data-ftag]");if(ft){fontTag=ft.dataset.ftag;refreshLayers();return;}
+  const fo=e.target.closest("[data-font]");if(fo){const l=layer(selId);l.font=fo.dataset.font;document.fonts.load(`${fw(l.font)} 40px "${l.font}"`).then(draw).catch(()=>{});commit();refreshLayers();draw();return;}
   const mt=e.target.closest("[data-mt]");if(mt){selId=mt.dataset.mt;startPaint(layer(selId),"lmask");return;}
-  const row=e.target.closest(".lrow");if(row){if(paint&&paint.kind==="lmask"&&row.dataset.id===paint.id){endPaint();return;}selId=row.dataset.id===selId?selId:row.dataset.id;refreshLayers();draw();}
+  const row=e.target.closest(".lrow");if(row){if(paint&&paint.kind==="lmask"&&row.dataset.id===paint.id){endPaint();return;}if(row.dataset.id===selId)collapsed=!collapsed;else{selId=row.dataset.id;collapsed=false;}refreshLayers();draw();}
 });
 $("#lyr").addEventListener("input",e=>{const k=e.target.dataset.p;if(!k)return;const l=layer(selId);let v=e.target.type==="checkbox"?e.target.checked:e.target.value;
   if(e.target.type==="range")v=+v;l[k]=v;const o=e.target.parentElement.querySelector("output");if(o){const u=(e.target.closest(".pf").textContent.match(/(%|px|×|°)$/)||[""])[0];o.textContent=v+(k==="op"?"%":u);}
@@ -659,17 +687,24 @@ $("#lyr").addEventListener("dragend",()=>{dragRow=null;clearDrop();});
 function startPaint(l,kind){
   if(kind==="lmask"&&!l.lmask){lmaskOf(l,true);saveLMask(l);commit();}
   paint={id:l.id,kind,erase:kind==="lmask"};const lm=kind==="lmask";
-  $("#pPaint").textContent=lm?"Mostrar":"Pintar";$("#pErase").textContent=lm?"Ocultar":"Borrar";
-  $("#pAll").textContent=lm?"Mostrar todo":"Todo";$("#pClear").textContent=lm?"Ocultar todo":"Limpiar";
-  $("#pInv").hidden=$("#pRm").hidden=!lm;
-  $("#pPaint").classList.toggle("on2",!paint.erase);$("#pErase").classList.toggle("on2",paint.erase);
+  $("#pPaint").title=(lm?"Mostrar":"Pintar")+" (X alterna)";$("#pErase").title=(lm?"Ocultar":"Borrar")+" (X alterna)";
+  $("#pAll").title=lm?"Mostrar todo":"Pintar todo";$("#pClear").title=lm?"Ocultar todo":"Borrar todo";
+  $("#pInv").hidden=$("#pRm").hidden=!lm;setErase(paint.erase);setTool(paintTool);
   $("#paintBar").classList.add("show");
   $("#hint").textContent=lm?"Máscara de «"+l.name+"»: «Ocultar» tapa partes de la capa (se ven en rojo) y «Mostrar» las recupera":"Pintá en rojo la parte de la imagen que queda por delante del contorno";
   refreshLayers();draw();}
 const HINT=$("#hint").textContent;
 function endPaint(){paint=null;$("#paintBar").classList.remove("show");$("#hint").textContent=HINT;commit();refreshLayers();draw();}
-$("#pPaint").onclick=()=>{paint.erase=false;$("#pPaint").classList.add("on2");$("#pErase").classList.remove("on2");};
-$("#pErase").onclick=()=>{paint.erase=true;$("#pErase").classList.add("on2");$("#pPaint").classList.remove("on2");};
+function setErase(v){paint.erase=v;$("#pPaint").classList.toggle("on2",!v);$("#pErase").classList.toggle("on2",v);draw();}
+function setTool(t){paintTool=t;$("#tBrush").classList.toggle("on2",t==="brush");$("#tLasso").classList.toggle("on2",t==="lasso");document.querySelectorAll("#paintBar .bopt").forEach(b=>b.style.display=t==="brush"?"":"none");draw();}
+const setBrush=v=>{v=clamp(Math.round(v),4,300);$("#brush").value=v;$("#brushO").textContent=v;draw();};
+$("#pPaint").onclick=()=>setErase(false);$("#pErase").onclick=()=>setErase(true);
+$("#tBrush").onclick=()=>setTool("brush");$("#tLasso").onclick=()=>setTool("lasso");
+$("#brush").oninput=e=>setBrush(+e.target.value);
+document.addEventListener("keydown",e=>{if(!paint||e.target.matches?.("input,select,textarea")||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();
+  if(k==="x"){e.preventDefault();setErase(!paint.erase);}else if(k==="b")setTool("brush");else if(k==="l")setTool("lasso");
+  else if(e.key==="[")setBrush(+$("#brush").value*.85);else if(e.key==="]")setBrush(+$("#brush").value*1.15+1);
+  else if(e.key==="Enter"||e.key==="Escape"){e.preventDefault();endPaint();}else return;e.stopImmediatePropagation();},true);
 const pm=l=>paint.kind==="lmask"?lmaskOf(l,true):maskOf(l,true);
 const psave=l=>{paint.kind==="lmask"?saveLMask(l):saveMask(l);thumbs(true);draw();};
 $("#pAll").onclick=()=>{const l=layer(paint.id),m=pm(l),x=m.getContext("2d");x.globalCompositeOperation="source-over";x.fillStyle="#fff";x.fillRect(0,0,m.width,m.height);psave(l);};
@@ -740,7 +775,7 @@ window.addEventListener("resize",draw);new ResizeObserver(()=>draw()).observe($(
 let gTok=null,gClient=null,gFolder=null;
 const CLIENT_ID="566995596064-8c636kdqlsgg4c0f2gud6v1hbpttur9k.apps.googleusercontent.com";
 $("#gExports").checked=!!store.get("cs2t-gexp");$("#gExports").onchange=e=>store.set("cs2t-gexp",e.target.checked);
-$("#x2").checked=!!store.get("cs2t-x2");$("#x2").onchange=e=>store.set("cs2t-x2",e.target.checked);
+$("#x2").checked=!!store.get("cs2t-x2");$("#x2").onchange=e=>{store.set("cs2t-x2",e.target.checked);draw();};
 if(!inFrame){$("#driveOff").hidden=true;$("#driveOn").hidden=false;}
 const gState=t=>$("#gState").textContent=t;
 function loadGIS(){return new Promise((ok,ko)=>{if(window.google?.accounts?.oauth2)return ok();const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=ok;s.onerror=()=>ko(new Error("no cargó Google"));document.head.appendChild(s);});}
