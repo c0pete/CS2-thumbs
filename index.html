@@ -43,9 +43,9 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .menu button:hover{background:#243245}
 .stage{display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto}
 .canvasWrap{flex:1;min-height:260px;position:relative;background:#0b0f14 repeating-conic-gradient(#151c25 0 25%,#0f141b 0 50%) 0 0/20px 20px;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;overflow:hidden}
-.scroller{flex:1;min-height:0;overflow:auto;display:flex;padding:28px}
+.scroller{flex:1;min-height:0;position:relative;overflow:hidden}
 .scroller.pan{cursor:grab}
-#cv{margin:auto;flex:none;touch-action:none;display:block}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
 .zoom{position:absolute;right:10px;top:10px;display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;z-index:2}
 .zoom button{min-height:30px;border:0;border-radius:0;padding:0 10px;font-size:13px;background:var(--panel)}
 #paintBar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:none;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;box-shadow:0 6px 20px #0009;z-index:3}
@@ -99,7 +99,7 @@ dialog img{max-width:100%;display:block;margin:10px 0}
 #toast.show{opacity:1}
 @media(max-width:900px){
   .app{grid-template-columns:minmax(0,1fr);height:auto}
-  .canvasWrap{min-height:0}.scroller{padding:14px;max-height:70vh}
+  .canvasWrap{min-height:0}.scroller{flex:none;height:62vw;max-height:70vh;min-height:240px}
   .layers{border-left:0;border-top:1px solid var(--line)}
   .hint{display:none}
 }
@@ -128,9 +128,9 @@ dialog img{max-width:100%;display:block;margin:10px 0}
         <label class="note" style="display:flex;gap:6px;align-items:center;margin:0">Dureza <input type="range" id="hard" min="0" max="100" value="80"></label>
         <button id="pAll">Todo</button><button id="pClear">Limpiar</button><button id="pInv" hidden>Invertir</button><button id="pRm" hidden>Quitar máscara</button><button id="pDone" class="cta">Listo</button>
       </div>
-      <div class="zoom" role="group" aria-label="Zoom de la vista previa"><button id="z1">1×</button><button id="z2">2×</button></div>
+      <div class="zoom" role="group" aria-label="Zoom de la vista previa"><button id="z0">0,5×</button><button id="z1">1×</button><button id="z2">2×</button></div>
       <div class="scroller" id="scroller"><canvas id="cv"></canvas></div>
-      <div class="hint" id="hint">Clic en un objeto para seleccionarlo · arrastrá para moverlo · esquinas para escalar · círculo para rotar (Shift: de a 15°) · rueda del mouse: 1× / 2× · barra espaciadora + arrastrar: desplazar</div>
+      <div class="hint" id="hint">Clic en un objeto para seleccionarlo · arrastrá para moverlo · esquinas para escalar · círculo para rotar (Shift: de a 15°) · rueda del mouse: zoom 0,5× / 1× / 2× · doble clic en el vacío: centrar · barra espaciadora + arrastrar: desplazar</div>
     </div>
     <div class="views" id="views"></div>
   </section>
@@ -390,29 +390,31 @@ function render(v,s=1,opt={}){
 
 /* ---------- lienzo: manijas ---------- */
 const cv=$("#cv");let ps=1;
-let zoom=store.get("cs2t-zoom")===2?2:1;
-const MG=()=>V().kind==="header"?150:280;
-const TW=()=>PRE[V().kind].w+2*MG(),TH=()=>PRE[V().kind].h+2*MG();
-const fpx=()=>TW()/cv.getBoundingClientRect().width;
+const ZOOMS=[.5,1,2];
+let zoom=1,panX=0,panY=0,dpr=1,cw=0,ch=0;
+const org=()=>{const P=PRE[V().kind];return[cw/2-P.w*zoom/2+panX,ch/2-P.h*zoom/2+panY];};
+const fpx=()=>1/zoom;
 function fitCanvas(){
-  cv.style.width=TW()*zoom+"px";cv.style.height=TH()*zoom+"px";
-  ps=clamp(Math.round(zoom*(devicePixelRatio||1)*2)/2,1,3);
-  $("#z1").classList.toggle("on2",zoom===1);$("#z2").classList.toggle("on2",zoom===2);
+  const r=$("#scroller").getBoundingClientRect();dpr=window.devicePixelRatio||1;cw=Math.max(50,r.width);ch=Math.max(50,r.height);
+  ps=clamp(Math.round(zoom*dpr*2)/2,.5,3);
+  ZOOMS.forEach((z,i)=>$("#z"+i).classList.toggle("on2",z===zoom));
 }
+function autoZoom(){fitCanvas();const P=PRE[V().kind];zoom=[...ZOOMS].reverse().find(z=>P.w*z<=cw-40&&P.h*z<=ch-40)||.5;panX=panY=0;}
 function setZoom(z,e){
-  if(z===zoom)return;const sc=$("#scroller"),r=cv.getBoundingClientRect(),sr=sc.getBoundingClientRect();
-  const fx=e?(e.clientX-r.left)/r.width:.5,fy=e?(e.clientY-r.top)/r.height:.5,ax=e?e.clientX-sr.left:sr.width/2,ay=e?e.clientY-sr.top:sr.height/2;
-  zoom=z;store.set("cs2t-zoom",z);fitCanvas();
-  sc.scrollLeft=cv.offsetLeft+fx*cv.offsetWidth-ax;sc.scrollTop=cv.offsetTop+fy*cv.offsetHeight-ay;draw();
+  if(z===zoom)return;fitCanvas();const r=cv.getBoundingClientRect(),[ox,oy]=org();
+  const mx=e?e.clientX-r.left:cw/2,my=e?e.clientY-r.top:ch/2,dx=(mx-ox)/zoom,dy=(my-oy)/zoom;
+  zoom=z;if(!e){panX=panY=0;}else{const P=PRE[V().kind];panX=mx-dx*z-(cw/2-P.w*z/2);panY=my-dy*z-(ch/2-P.h*z/2);}
+  draw();
 }
-$("#z1").onclick=()=>setZoom(1);$("#z2").onclick=()=>setZoom(2);
-$("#scroller").addEventListener("wheel",e=>{if(e.shiftKey)return;e.preventDefault();setZoom(e.deltaY<0?2:1,e);},{passive:false});
+ZOOMS.forEach((z,i)=>$("#z"+i).onclick=()=>setZoom(z));
+$("#scroller").addEventListener("wheel",e=>{e.preventDefault();const i=ZOOMS.indexOf(zoom);setZoom(ZOOMS[clamp(i+(e.deltaY<0?1:-1),0,ZOOMS.length-1)],e);},{passive:false});
 let space=false,panS=null;
 document.addEventListener("keydown",e=>{if(e.code==="Space"&&!e.target.matches?.("input,select,textarea,button")){e.preventDefault();space=true;$("#scroller").classList.add("pan");}});
 document.addEventListener("keyup",e=>{if(e.code==="Space"){space=false;$("#scroller").classList.remove("pan");}});
-$("#scroller").addEventListener("pointerdown",e=>{if(!(space||e.button===1))return;e.preventDefault();e.stopPropagation();const sc=$("#scroller");panS={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};sc.setPointerCapture(e.pointerId);},true);
-$("#scroller").addEventListener("pointermove",e=>{if(!panS)return;const sc=$("#scroller");sc.scrollLeft=panS.l-(e.clientX-panS.x);sc.scrollTop=panS.t-(e.clientY-panS.y);});
+$("#scroller").addEventListener("pointerdown",e=>{if(!(space||e.button===1))return;e.preventDefault();e.stopPropagation();panS={x:e.clientX,y:e.clientY,px:panX,py:panY};$("#scroller").setPointerCapture(e.pointerId);},true);
+$("#scroller").addEventListener("pointermove",e=>{if(!panS)return;panX=panS.px+e.clientX-panS.x;panY=panS.py+e.clientY-panS.y;draw();});
 $("#scroller").addEventListener("pointerup",()=>panS=null);
+$("#scroller").addEventListener("dblclick",e=>{if(e.target===cv&&!hit(docPt(e))){panX=panY=0;draw();}});
 const rot=(x,y,a)=>{const c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c];};
 function handles(l){ // [{id,x,y,kind}] en coords de documento
   const P=PRE[V().kind],f=fpx();
@@ -427,7 +429,7 @@ function handles(l){ // [{id,x,y,kind}] en coords de documento
 function overlay(ctx){
   const l=selId&&layer(selId);if(!l||paint||!l.vis)return;
   const P=PRE[V().kind],f=fpx(),S=ps;
-  ctx.save();ctx.scale(S,S);ctx.translate(MG(),MG());ctx.lineWidth=1.2*f;ctx.strokeStyle="#66c0f4";
+  const[ox,oy]=org();ctx.save();ctx.setTransform(dpr*zoom,0,0,dpr*zoom,ox*dpr,oy*dpr);ctx.lineWidth=1.2*f;ctx.strokeStyle="#66c0f4";
   const hs=handles(l);
   if(l.type==="image"||l.type==="text"){const q=hs.slice(0,4);ctx.setLineDash([5*f,4*f]);ctx.beginPath();q.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.stroke();ctx.setLineDash([]);
     const tc=[(q[0].x+q[1].x)/2,(q[0].y+q[1].y)/2];ctx.beginPath();ctx.moveTo(tc[0],tc[1]);ctx.lineTo(hs[4].x,hs[4].y);ctx.stroke();}
@@ -441,19 +443,19 @@ let raf=0;
 function draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
   const v=V();if(!v)return;fitCanvas();
   const pl=paint&&layer(paint.id),r=render(v,ps,{maskOf:pl&&paint.kind==="front"?pl:null,lmaskOf:pl&&paint.kind==="lmask"?pl:null});
-  const m=MG()*ps;cv.width=Math.round(TW()*ps);cv.height=Math.round(TH()*ps);const x=cv.getContext("2d");
+  cv.width=Math.round(cw*dpr);cv.height=Math.round(ch*dpr);const x=cv.getContext("2d"),[ox,oy]=org(),P=PRE[v.kind];
   const sl=selId&&layer(selId);
   if(sl&&sl.vis&&(sl.type==="image"||sl.type==="text")&&!sl.rep){ // la parte que queda fuera del lienzo se ve transparente
-    const g=layerCanvas({...sl,x:sl.x+MG(),y:sl.y+MG()},ps,cv.width,cv.height,null,null);if(g){x.globalAlpha=.35;x.drawImage(g,0,0);x.globalAlpha=1;}}
-  x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=24*ps;x.shadowOffsetY=6*ps;x.fillStyle="#000";x.fillRect(m,m,r.width,r.height);x.restore();
-  x.clearRect(m,m,r.width,r.height);
-  x.drawImage(r,m,m);overlay(x);
+    const k=zoom*dpr,g=layerCanvas({...sl,x:sl.x+ox/zoom,y:sl.y+oy/zoom},k,cv.width,cv.height,null,null);if(g){x.globalAlpha=.35;x.drawImage(g,0,0);x.globalAlpha=1;}}
+  const dx=ox*dpr,dy=oy*dpr,dw=P.w*zoom*dpr,dh=P.h*zoom*dpr;
+  x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=24*dpr;x.shadowOffsetY=6*dpr;x.fillStyle="#000";x.fillRect(dx,dy,dw,dh);x.restore();
+  x.clearRect(dx,dy,dw,dh);x.imageSmoothingQuality="high";x.drawImage(r,dx,dy,dw,dh);overlay(x);
   thumbs();
 });}
 
 /* interacción */
 let drag=null;
-const docPt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*TW()-MG(),(e.clientY-r.top)/r.height*TH()-MG()];};
+const docPt=e=>{const r=cv.getBoundingClientRect(),[ox,oy]=org();return[(e.clientX-r.left-ox)/zoom,(e.clientY-r.top-oy)/zoom];};
 function hit(p){const ls=V().layers;for(let i=ls.length-1;i>=0;i--){const l=ls[i];if(!l.vis)continue;const g=geom(l);if(!g)continue;if(l.type==="image"&&l.rep&&p[0]>=0&&p[1]>=0&&p[0]<=PRE[V().kind].w&&p[1]<=PRE[V().kind].h)return l;
   const[lx,ly]=rot(p[0]-g.cx,p[1]-g.cy,-g.rot*Math.PI/180);if(Math.abs(lx)<=g.w/2&&Math.abs(ly)<=g.h/2)return l;}return null;}
 function stroke(l,a,b){const m=paint.kind==="lmask"?lmaskOf(l,true):maskOf(l,true),x=m.getContext("2d"),bs=+$("#brush").value,hd=+$("#hard").value/100;x.save();x.globalCompositeOperation=paint.erase?"destination-out":"source-over";x.strokeStyle="#fff";x.lineCap="round";x.lineWidth=bs*(hd<1?.75:1);if(hd<1)x.filter=`blur(${(1-hd)*bs/4}px)`;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0]+.01,b[1]);x.stroke();x.restore();}
@@ -650,9 +652,9 @@ function buildViews(){
 $("#views").addEventListener("click",e=>{const b=e.target.closest(".vthumb");if(!b)return;cur=+b.dataset.i;selId=null;clearMasks();refresh();persist();});
 function refresh(){document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.tab===tab));buildViews();refreshLayers();draw();}
 function showTab(t){tab=t;if(paint)endPaint();let tv=tabViews();if(!tv.length){views.push(mkView(t));tv=tabViews();}
-  const want=tv.find(([v])=>v.id===curBy[t]);cur=(want||tv[0])[1];selId=null;clearMasks();refresh();persist();}
+  const want=tv.find(([v])=>v.id===curBy[t]);cur=(want||tv[0])[1];selId=null;clearMasks();autoZoom();refresh();persist();}
 window.addEventListener("hashchange",()=>showTab(location.hash==="#slider"?"slider":"header"));
-window.addEventListener("resize",draw);
+window.addEventListener("resize",draw);new ResizeObserver(()=>draw()).observe($("#scroller"));
 
 /* ---------- Google Drive (solo fuera de Claude) ---------- */
 let gTok=null,gClient=null,gFolder=null;
