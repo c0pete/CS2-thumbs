@@ -30,8 +30,10 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .hb{display:inline-flex;align-items:center;gap:6px;background:transparent;border-color:transparent;padding:0 10px}
 .hb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hb:hover{background:#243245}
-@media(max-width:700px){.hb span{display:none}}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 350px;height:calc(100vh - 59px);min-height:560px}
+.hb.proj{color:var(--cs);gap:7px}.hb.proj b{font-weight:600}.hb.proj small{color:var(--mute);font-size:12px;font-weight:400}
+.hsep{width:1px;background:var(--line);margin:6px 4px}
+@media(max-width:700px){.hb.proj small{display:none}}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 350px auto;height:calc(100vh - 59px);min-height:560px}
 .tools{display:flex;gap:2px;padding:8px;border-bottom:1px solid var(--line)}
 .tools>*{flex:1}
 .tool{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;padding:6px 2px;border-radius:6px;border:0;background:transparent;color:var(--ink);font:600 11px Barlow,sans-serif;cursor:pointer;position:relative}
@@ -59,10 +61,13 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .pb:hover{background:#2c3d54}
 #paintBar label{display:flex;gap:6px;align-items:center;margin:0}
 #paintBar output{min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
-.ftags{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
-.ftags button{min-height:26px;padding:0 9px;font-size:12px;border-radius:13px}
-.flist{display:grid;gap:4px;max-height:176px;overflow:auto;margin-bottom:8px;padding-right:2px}
-.flist button{text-align:left;font-size:19px;min-height:36px;background:#111821;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftags{display:flex;flex-wrap:wrap;gap:6px 6px;margin:12px 0 12px}
+.ftags button{min-height:28px;padding:0 12px;font-size:12px;border-radius:14px}
+.flist{display:grid;gap:6px;max-height:230px;overflow:auto;margin-bottom:8px;padding-right:2px}
+.flist button{text-align:left;min-height:46px;background:#111821;display:flex;flex-direction:column;justify-content:center;padding:4px 12px}
+.flist button span{font-size:21px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.flist button small{font:400 11px Barlow,sans-serif;color:var(--mute)}
+.flist button.on2 small{color:#08131c}
 .hint{text-align:center;color:var(--mute);font-size:12px;padding:4px 8px 6px}
 .views{display:flex;gap:8px;align-items:center;overflow-x:auto;padding-bottom:2px}.views>button:not(.vthumb){flex:none;white-space:nowrap}
 .vthumb{flex:none;border:2px solid transparent;border-radius:4px;padding:0;background:none;cursor:pointer}
@@ -71,6 +76,29 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .layers{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
 .layers h2{font:800 17px "Barlow Condensed",sans-serif;margin:0;padding:12px 14px 8px}
 #lyr{overflow-y:auto;flex:1;padding:12px 12px 16px}
+.res{width:220px;border-left:1px solid var(--line);background:#16202b;display:flex;flex-direction:column;min-height:0}
+.res.closed{width:42px}
+.rhead{display:flex;align-items:center;gap:4px;padding:8px;border-bottom:1px solid var(--line)}
+.rhead h2{font:800 16px "Barlow Condensed",sans-serif;margin:0;flex:1}
+.res.closed .rhead{flex-direction:column;border:0}.res.closed .rhead h2,.res.closed #resAdd{display:none}
+.rtog{display:inline-flex;align-items:center;gap:6px}
+.res.closed .rtog span{writing-mode:vertical-rl;transform:rotate(180deg);font:800 15px "Barlow Condensed",sans-serif;color:var(--mute);margin-top:8px}
+.res:not(.closed) .rtog span{display:none}
+.res.closed .rtog{flex-direction:column;height:auto;padding:8px 0}
+.res.closed .rtog svg{transform:rotate(180deg)}
+.rbody{overflow-y:auto;flex:1;padding:8px}
+.res.closed .rbody{display:none}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ritem{position:relative;border:1px solid #2f4a68;border-radius:6px;overflow:hidden;background:#0b0f14 repeating-conic-gradient(#1d2633 0 25%,#151c25 0 50%) 0 0/10px 10px;cursor:grab;aspect-ratio:1}
+.ritem:hover{border-color:var(--acc)}
+.ritem img{width:100%;height:100%;object-fit:contain;display:block}
+.ritem small{position:absolute;left:0;right:0;bottom:0;background:#0b0f14cc;font-size:10px;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ritem .rdel{position:absolute;top:3px;right:3px;opacity:0;background:#0b0f14d9;min-height:24px;width:24px}
+.ritem:hover .rdel,.ritem .rdel:focus-visible{opacity:1}
+.ritem .rdel.sure{opacity:1;color:#ff8a7a;width:auto;padding:0 6px;font-size:11px}
+.ritem i{position:absolute;top:3px;left:4px;font-style:normal;font-size:11px;color:var(--acc)}
+.rempty{color:var(--mute);font-size:12px;text-align:center;padding:16px 6px;border:1px dashed var(--line);border-radius:6px}
+.scroller.dropping{outline:2px dashed var(--acc);outline-offset:-6px}
 .lrow{display:grid;grid-template-columns:auto minmax(0,1fr) 38px;gap:12px;align-items:center;padding:10px 10px 10px 12px;margin-bottom:8px;border-radius:8px;cursor:pointer;border:1px solid #2f4a68;background:#1e2937;position:relative;overflow:hidden}
 .lrow:after{content:"";position:absolute;top:0;right:0;width:18px;height:18px;background:var(--tc,#556);clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:8px;pointer-events:none}
 .lrow:hover{background:#223144;border-color:#3d5f86}
@@ -130,6 +158,7 @@ dialog img{max-width:100%;display:block;margin:10px 0}
   .app{grid-template-columns:minmax(0,1fr);height:auto}
   .canvasWrap{min-height:0}.scroller{flex:none;height:62vw;max-height:70vh;min-height:240px}
   .layers{border-left:0;border-top:1px solid var(--line)}
+  .res{border-left:0;border-top:1px solid var(--line)}.res.closed{width:auto}.res.closed .rbody{display:none}.res .rtog span{writing-mode:horizontal-tb}
   .hint{display:none}
 }
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
@@ -143,7 +172,7 @@ dialog img{max-width:100%;display:block;margin:10px 0}
     <a href="#slider" data-tab="slider">Slider<small>1274×716</small></a>
   </nav>
   <span class="sp"></span>
-  <div class="hgroup"><button class="hb" id="tProj" title="Proyectos (Ctrl+S guarda)" aria-label="Proyectos"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span id="projLbl">Proyectos</span></button><button class="hb" id="tUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Deshacer</span></button><button class="hb" id="tRedo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>Rehacer</span></button><button class="hb" id="tSet" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ajustes</span></button></div>
+  <div class="hgroup"><button class="hb proj" id="tProj" title="Proyectos (Ctrl+S guarda)" aria-label="Proyectos"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Proyecto: <b id="projLbl">vacío</b></span><small id="projState"></small></button><span class="hsep"></span><button class="hb" id="tUndo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button class="hb" id="tRedo" title="Rehacer (Ctrl+Shift+Z)" aria-label="Rehacer"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button class="hb" id="tSet" title="Ajustes" aria-label="Ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
   <button id="expOne">Exportar esta</button>
   <button id="expAll" class="cta">Exportar pestaña (.zip)</button>
 </header>
@@ -185,6 +214,10 @@ dialog img{max-width:100%;display:block;margin:10px 0}
     <input type="file" id="up" accept="image/png,image/jpeg,image/webp,.tga" multiple hidden>
   </nav>
     <div id="lyr"></div>
+  </aside>
+  <aside class="res" id="res" aria-label="Recursos">
+    <div class="rhead"><button class="ib rtog" id="resTog" title="Mostrar u ocultar recursos" aria-label="Mostrar u ocultar recursos"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><span>Recursos</span></button><h2>Recursos</h2><button class="ib" id="resAdd" title="Agregar imágenes" aria-label="Agregar imágenes"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <div class="rbody"><div class="rgrid" id="rgrid"></div><p class="note">Clic para agregar a la vista, o arrastrá al lienzo. Se comparten entre Header y Slider y se guardan con el proyecto.</p></div>
   </aside>
 </main>
 
@@ -305,7 +338,7 @@ const tabViews=()=>views.map((v,i)=>[v,i]).filter(([v])=>v.kind===tab);
 const persist=()=>{store.set("cs2t-v2",views);curBy[tab]=V()?.id;store.set("cs2t-cur",curBy);};
 let hist=[],hi=-1;
 const snap=()=>JSON.stringify(views);
-function commit(){hist=hist.slice(0,hi+1);hist.push(snap());if(hist.length>80)hist.shift();hi=hist.length-1;persist();}
+function commit(){hist=hist.slice(0,hi+1);hist.push(snap());if(hist.length>80)hist.shift();hi=hist.length-1;persist();try{setProjLbl();store.set("cs2t-clean",savedSnap!==null&&snap()===savedSnap);}catch(e){}}
 function restore(s){views=JSON.parse(s);clearMasks();const tv=tabViews();if(!tv.find(([,i])=>i===cur))cur=tv[0][1];if(!layer(selId))selId=null;refresh();persist();}
 function undo(){if(hi>0){hi--;restore(hist[hi]);}}
 function redo(){if(hi<hist.length-1){hi++;restore(hist[hi]);}}
@@ -611,7 +644,7 @@ function propHTML(l){
     else if(t==="color")h+=`<label class="pf">${lab}<input type="color" data-p="${k}" value="${l[k]}"><span></span></label>`;
     else if(t==="text")h+=`<label class="pf">${lab}<input type="text" data-p="${k}" value="${esc(l[k])}"><span></span></label>`;
     else if(t==="check")h+=`<label class="pf">${lab}<input type="checkbox" data-p="${k}"${l[k]?" checked":""} style="width:20px;height:20px"><span></span></label>`;
-    else if(t==="font")h+=`<div class="ftags">${FTAGS.map(t=>`<button data-ftag="${t}"${t===fontTag?' class="on2"':""}>${t}</button>`).join("")}</div><div class="flist">${FONTS.filter(f=>fontTag==="Todas"||f[1]===fontTag).map(([f,,w])=>`<button data-font="${f}"${f===l.font?' class="on2"':""} style="font-family:'${f}';font-weight:${w}">${f}</button>`).join("")}</div>`;
+    else if(t==="font")h+=`<div class="ftags">${FTAGS.map(t=>`<button data-ftag="${t}"${t===fontTag?' class="on2"':""}>${t}</button>`).join("")}</div><div class="flist">${FONTS.filter(f=>fontTag==="Todas"||f[1]===fontTag).map(([f,,w])=>`<button data-font="${f}"${f===l.font?' class="on2"':""}><span style="font-family:'${f}';font-weight:${w}">${esc(l.str||f)}</span><small>${f}</small></button>`).join("")}</div>`;
     else if(t==="bm"){if(true)h+=`<label class="pf">${lab}<select data-p="bm">${[["gauss","Gaussiano"],["bokeh","Bokeh"],["lin","Lineal (movimiento)"],["rad","Radial (zoom)"]].map(([v,n])=>`<option value="${v}"${v===l.bm?" selected":""}>${n}</option>`).join("")}</select><span></span></label>`;}
     else if(t==="bt")h+=`<label class="pf">${lab}<select data-p="bt">${[["color","Color plano"],["lin","Degradado lineal"],["rad","Degradado radial"],["img","Imagen"]].map(([v,n])=>`<option value="${v}"${v===l.bt?" selected":""}>${n}</option>`).join("")}</select><span></span></label>`;
     else if(t==="img")h+=`<label class="pf">${lab}<select data-p="${k}">${[...lib].map(([key,E])=>`<option value="${key}"${key===l[k]?" selected":""}>${esc(E.name)}</option>`).join("")}</select><span></span></label>`;
@@ -664,7 +697,7 @@ $("#lyr").addEventListener("click",e=>{
 $("#lyr").addEventListener("input",e=>{const k=e.target.dataset.p;if(!k)return;const l=layer(selId);let v=e.target.type==="checkbox"?e.target.checked:e.target.value;
   if(e.target.type==="range")v=+v;l[k]=v;const o=e.target.parentElement.querySelector("output");if(o){const u=(e.target.closest(".pf").textContent.match(/(%|px|×|°)$/)||[""])[0];o.textContent=v+(k==="op"?"%":u);}
   if(k==="font")document.fonts.load(`40px "${v}"`).then(draw).catch(()=>{});
-  if(k==="str"){const s=document.querySelector(`.lrow[data-id="${l.id}"] small`);if(s)s.textContent=v;}
+  if(k==="str"){const s=document.querySelector(`.lrow[data-id="${l.id}"] small`);if(s)s.textContent=v;document.querySelectorAll(".flist button span").forEach(sp=>sp.textContent=v||sp.parentElement.dataset.font);}
   draw();});
 $("#lyr").addEventListener("change",e=>{if(!e.target.dataset.p)return;commit();if(["bt","grad","img","rep","bm","focus"].includes(e.target.dataset.p)){refreshLayers();draw();}});
 let dragRow=null;
@@ -727,13 +760,45 @@ document.addEventListener("click",()=>$("#fxMenu").classList.remove("show"));
 $("#tUndo").onclick=undo;$("#tRedo").onclick=redo;
 $("#tSet").onclick=()=>$("#set").showModal();$("#setClose").onclick=()=>$("#set").close();
 
+/* ---------- recursos ---------- */
+const resOpen=()=>store.get("cs2t-res")!==false;
+function setRes(o){store.set("cs2t-res",o);$("#res").classList.toggle("closed",!o);draw();}
+$("#resTog").onclick=()=>setRes(!resOpen());$("#resAdd").onclick=()=>$("#up").click();
+function resThumb(E){if(!E.thumb){const c=E.canvas,k=Math.min(1,180/Math.max(c.width,c.height)),t=mk(c.width*k,c.height*k);t.getContext("2d").drawImage(c,0,0,t.width,t.height);E.thumb=t.toDataURL("image/png");}return E.thumb;}
+const cachedRes=new Set();
+async function cacheRes(k){const E=lib.get(k);if(!E)return;try{const b=E.blob||await blobOf(E.canvas);await tx("images","readwrite",o=>o.put({blob:b,name:E.name,driveId:E.driveId||null},k));cachedRes.add(k);}catch(e){}}
+function refreshRes(){
+  const own=[...lib].filter(([k])=>k!==SAMPLE);
+  store.set("cs2t-reskeys",own.map(([k])=>k));own.forEach(([k])=>{if(!cachedRes.has(k)){cachedRes.add(k);cacheRes(k);}});
+  $("#rgrid").innerHTML=own.length?own.map(([k,E])=>`<div class="ritem" draggable="true" data-res="${k}" title="${esc(E.name)}"><img src="${resThumb(E)}" alt=""><small>${esc(E.name)}</small>${E.driveId?'<i title="En Drive">☁</i>':""}<button class="ib rdel" data-rdel="${k}" aria-label="Eliminar recurso"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>`).join(""):`<div class="rempty" style="grid-column:1/-1">Pegá (Ctrl+V), arrastrá o subí imágenes y aparecen acá.</div>`;
+}
+function addFromRes(k,at){const E=lib.get(k);if(!E)return;const P=PRE[V().kind],sc=E.alpha?fitSc(k,V().kind):Math.max(P.w/E.canvas.width,P.h/E.canvas.height);
+  const nl=L.image({img:k,name:E.name,x:at?at[0]:P.w/2,y:at?at[1]:P.h/2,sc,sh:E.alpha?45:0});
+  if(E.alpha)return insert(nl);const ls=V().layers;let i=0;while(i<ls.length&&ls[i].type==="bg")i++;ls.splice(i,0,nl);selId=nl.id;collapsed=false;commit();refreshLayers();draw();}
+$("#rgrid").addEventListener("click",async e=>{
+  const d=e.target.closest("[data-rdel]");
+  if(d){e.stopPropagation();const k=d.dataset.rdel,E=lib.get(k),uses=views.reduce((n,v)=>n+v.layers.filter(l=>l.img===k).length,0);
+    if(!d.classList.contains("sure")){d.classList.add("sure");d.textContent=uses?`¿Borrar? (${uses} capa${uses>1?"s":""})`:"¿Borrar?";setTimeout(()=>{if(d.isConnected)refreshRes();},3000);return;}
+    views.forEach(v=>{v.layers=v.layers.filter(l=>!(l.type==="image"&&l.img===k));v.layers.forEach(l=>{if(l.img===k)l.img="";});});
+    if(E&&E.driveId&&useDrive()){try{await gfetch(`https://www.googleapis.com/drive/v3/files/${E.driveId}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({trashed:true})});toast("Recurso enviado a la papelera de Drive");}catch(err){toast("No se pudo borrar de Drive: "+err.message);}}
+    lib.delete(k);if(selId&&!layer(selId))selId=null;commit();refreshRes();refreshLayers();draw();return;}
+  const it=e.target.closest("[data-res]");if(it)addFromRes(it.dataset.res);
+});
+$("#rgrid").addEventListener("dragstart",e=>{const it=e.target.closest("[data-res]");if(!it)return;e.dataTransfer.setData("text/x-res",it.dataset.res);e.dataTransfer.effectAllowed="copy";});
+const scr=$("#scroller");
+scr.addEventListener("dragover",e=>{const t=[...e.dataTransfer.types];if(t.includes("text/x-res")||t.includes("Files")){e.preventDefault();scr.classList.add("dropping");}});
+scr.addEventListener("dragleave",()=>scr.classList.remove("dropping"));
+scr.addEventListener("drop",async e=>{scr.classList.remove("dropping");const k=e.dataTransfer.getData("text/x-res");
+  if(k){e.preventDefault();addFromRes(k,docPt(e));return;}
+  const fs=[...e.dataTransfer.files].filter(f=>f.type.startsWith("image/")||/\.tga$/i.test(f.name));if(!fs.length)return;e.preventDefault();
+  for(const f of fs)await ingest(f,f.name);refreshLayers();draw();});
 async function ingest(file,name){
   try{const c=await loadFile(file),k=addLib(name,c),E=lib.get(k),P=PRE[V().kind];
     const s=selId&&layer(selId);
     if(s&&s.type==="image"&&s.img===SAMPLE){s.img=k;s.name=name;s.sc=fitSc(k,V().kind);s.x=P.w/2;s.y=P.h/2;commit();}
     else if(E.alpha)insert(L.image({img:k,name,x:P.w/2,y:P.h/2,sc:fitSc(k,V().kind)}));
     else{const c=E.canvas,ls=V().layers,nl=L.image({img:k,name,x:P.w/2,y:P.h/2,sc:Math.max(P.w/c.width,P.h/c.height),sh:0});let i=0;while(i<ls.length&&ls[i].type==="bg")i++;ls.splice(i,0,nl);selId=nl.id;commit();refreshLayers();draw();}
-    E.blob=file;driveUpload(file,name).then(id=>{if(id)E.driveId=id;});
+    E.blob=file;refreshRes();driveUpload(file,name).then(id=>{if(id){E.driveId=id;refreshRes();}});
   }catch(err){toast("No se pudo abrir "+name+": "+err.message);}
 }
 $("#up").onchange=async e=>{for(const f of e.target.files)await ingest(f,f.name);e.target.value="";refreshLayers();draw();};
@@ -804,7 +869,10 @@ async function driveUpload(blob,name,folderName="Imágenes"){if(inFrame||!gClien
 
 /* ---------- proyectos: Drive o este navegador ---------- */
 let projName=store.get("cs2t-proj")||"";
-const setProjLbl=()=>{$("#projLbl").textContent=projName||"Proyectos";};setProjLbl();
+let savedSnap=null,savedAt=store.get("cs2t-savedAt")||0;
+const hhmm=t=>new Date(t).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit",hour12:false});
+function setProjLbl(){$("#projLbl").textContent=projName||"vacío";const dirty=savedSnap===null||snap()!==savedSnap;
+  $("#projState").textContent=!projName?"· sin guardar":dirty?`· sin guardar${savedAt?" (último "+hhmm(savedAt)+")":""}`:`· guardado ${hhmm(savedAt)}`;}
 const useDrive=()=>!inFrame&&!!gClient;
 let idbP=null;
 function idb(){return idbP||(idbP=new Promise((ok,ko)=>{const r=indexedDB.open("cs2thumbs",1);r.onupgradeneeded=()=>{r.result.createObjectStore("projects",{keyPath:"name"});r.result.createObjectStore("images");};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);}));}
@@ -814,7 +882,7 @@ async function blobFor(key){const E=lib.get(key);if(!E.blob)E.blob=await blobOf(
 function projThumb(){const v=V(),r=render(v,320/PRE[v.kind].w);return r.toDataURL("image/jpeg",.8);}
 async function saveProject(){
   const name=$("#projName").value.trim();if(!name)return toast("Poné un nombre para el proyecto");
-  const keys=usedImgs(),p={v:1,name,date:Date.now(),views,thumb:projThumb(),images:[]};
+  const keys=[...lib.keys()].filter(k=>k!==SAMPLE),p={v:1,name,date:Date.now(),views,thumb:projThumb(),images:[]};
   $("#projSave").disabled=true;
   try{
     if(useDrive()){
@@ -828,7 +896,7 @@ async function saveProject(){
       for(const k of keys){const E=lib.get(k),b=await blobFor(k);await tx("images","readwrite",o=>o.put({blob:b,name:E.name},k));p.images.push({key:k,name:E.name});}
       await tx("projects","readwrite",o=>o.put(p));
     }
-    projName=name;store.set("cs2t-proj",name);setProjLbl();toast("Proyecto guardado"+(useDrive()?" en Drive":""));openProj();
+    projName=name;store.set("cs2t-proj",name);savedSnap=snap();savedAt=p.date;store.set("cs2t-savedAt",savedAt);store.set("cs2t-clean",true);setProjLbl();refreshRes();toast("Proyecto guardado"+(useDrive()?" en Drive":""));openProj();
   }catch(e){toast("No se pudo guardar: "+e.message);}
   finally{$("#projSave").disabled=false;}
 }
@@ -855,12 +923,13 @@ async function openProj(){
 }
 async function loadProject(id){
   try{toast("Abriendo…");let p;
+    for(const k of[...lib.keys()])if(k!==SAMPLE)lib.delete(k);
     if(useDrive()){p=await gfetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);
       for(const im of p.images){if(lib.get(im.key))continue;const b=await gblob(im.driveId);addLib(im.name,await loadFile(new File([b],im.name)),im.key,b,im.driveId);}}
     else{p=await tx("projects","readonly",o=>o.get(id));
       for(const im of p.images){if(lib.get(im.key))continue;const r=await tx("images","readonly",o=>o.get(im.key));if(r)addLib(im.name,await loadFile(new File([r.blob],im.name)),im.key,r.blob);}}
     views=p.views;views.forEach(v=>v.layers.forEach(l=>{if(l.img&&!lib.get(l.img)){if(l.type==="image")l.img=SAMPLE;else l.img="";}}));
-    projName=p.name;store.set("cs2t-proj",projName);setProjLbl();hist=[snap()];hi=0;persist();
+    projName=p.name;store.set("cs2t-proj",projName);hist=[snap()];hi=0;persist();savedSnap=snap();savedAt=p.date||Date.now();store.set("cs2t-savedAt",savedAt);store.set("cs2t-clean",true);setProjLbl();refreshRes();
     $("#proj").close();showTab(tab);toast("Proyecto «"+p.name+"» abierto");
   }catch(e){toast("No se pudo abrir: "+e.message);}
 }
@@ -872,7 +941,7 @@ $("#projList").addEventListener("click",async e=>{const o=e.target.closest("[dat
 });
 $("#tProj").onclick=openProj;$("#projClose").onclick=()=>$("#proj").close();$("#projSave").onclick=saveProject;
 $("#projDrive").onclick=()=>$("#gConnect").click();
-$("#projNew").onclick=()=>{projName="";store.set("cs2t-proj","");setProjLbl();views=defaults();hist=[snap()];hi=0;persist();$("#proj").close();showTab(tab);toast("Proyecto nuevo");};
+$("#projNew").onclick=()=>{projName="";store.set("cs2t-proj","");for(const k of[...lib.keys()])if(k!==SAMPLE)lib.delete(k);savedAt=0;store.set("cs2t-savedAt",0);views=defaults();hist=[snap()];hi=0;persist();savedSnap=null;setProjLbl();refreshRes();$("#proj").close();showTab(tab);toast("Proyecto nuevo");};
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){e.preventDefault();if(projName){$("#projName").value=projName;saveProject();}else openProj();}});
 
 /* ---------- exportar ---------- */
@@ -897,9 +966,12 @@ $("#dlgClose").onclick=()=>$("#dlg").close();
 /* ---------- inicio ---------- */
 addLib("Sticker de ejemplo",sampleSticker(),SAMPLE);
 if(!Array.isArray(views)||!views.length)views=defaults();
-views.forEach(v=>v.layers.forEach(l=>{if(l.img&&!lib.get(l.img)){if(l.type==="image")l.img=SAMPLE;else l.img="";}}));
 hist=[snap()];hi=0;
-showTab(tab);
+$("#res").classList.toggle("closed",!resOpen());
+if(projName&&store.get("cs2t-clean"))savedSnap=snap();
+showTab(tab);setProjLbl();
+(async()=>{const ks=store.get("cs2t-reskeys")||[];for(const k of ks){if(lib.get(k))continue;try{const r=await tx("images","readonly",o=>o.get(k));if(r){addLib(r.name,await loadFile(new File([r.blob],r.name)),k,r.blob,r.driveId);cachedRes.add(k);}}catch(e){}}
+  refreshRes();wornCache.clear();refreshLayers();draw();})();
 document.fonts.ready.then(()=>{lib.set(SAMPLE,{...lib.get(SAMPLE),canvas:sampleSticker()});wornCache.clear();wmCache.clear();draw();thumbs(true);});
 }
 </script>
