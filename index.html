@@ -415,8 +415,10 @@ function render(v,s=1,opt={}){
     if(ctr&&l.type==="image"&&l.mask){const M=maskOf(l,false);if(M){const f=mk(W,H),fx=f.getContext("2d");fx.drawImage(c,0,0);fx.globalCompositeOperation="destination-in";fx.drawImage(M,0,0,W,H);fronts.push([f,l]);const cx=rctx(c);cx.globalCompositeOperation="destination-out";cx.drawImage(M,0,0,W,H);}}
     compose(acc,c,l);}
   if(ctr){const out=mk(W,H),o=out.getContext("2d"),bw=ctr.w*s,rad=ctr.r*s;
-    if(bw){const bc=mk(W,H),bx=bc.getContext("2d");if(ctr.grad){const g=bx.createLinearGradient(0,0,W,H);g.addColorStop(0,ctr.c1);g.addColorStop(1,ctr.c2);bx.fillStyle=g;}else bx.fillStyle=ctr.c1;bx.fillRect(0,0,W,H);applyLM(bc,ctr,W,H);o.save();o.globalAlpha=ctr.op/100;o.drawImage(bc,0,0);o.restore();}
-    o.save();rr(o,bw,bw,W-2*bw,H-2*bw,rad);o.clip();o.drawImage(acc,0,0);o.restore();
+    if(bw){const bc=mk(W,H),bx=bc.getContext("2d");if(ctr.grad){const g=bx.createLinearGradient(0,0,W,H);g.addColorStop(0,ctr.c1);g.addColorStop(1,ctr.c2);bx.fillStyle=g;}else bx.fillStyle=ctr.c1;bx.fillRect(0,0,W,H);
+      bx.globalCompositeOperation="destination-out";rr(bx,bw,bw,W-2*bw,H-2*bw,rad);bx.fill();bx.globalCompositeOperation="source-over";applyLM(bc,ctr,W,H);
+      o.drawImage(acc,0,0);o.save();o.globalAlpha=ctr.op/100;o.drawImage(bc,0,0);o.restore();} // donde la máscara oculta el contorno se ve lo de abajo
+    else{o.save();rr(o,0,0,W,H,rad);o.clip();o.drawImage(acc,0,0);o.restore();}
     fronts.forEach(([f,l])=>compose(out,f,l));acc=out;}
   for(const l of above){const c=layerCanvas(l,s,W,H,acc,ctr);if(c){applyFxs(c,l,s,W,H);applyLM(c,l,W,H);compose(acc,c,l);}}
   if(opt.maskOf){const M=maskOf(opt.maskOf,false);if(M){const t=mk(W,H),tx=t.getContext("2d");tx.drawImage(M,0,0,W,H);tx.globalCompositeOperation="source-in";tx.fillStyle="rgba(255,60,60,.45)";tx.fillRect(0,0,W,H);acc.getContext("2d").drawImage(t,0,0);}}
