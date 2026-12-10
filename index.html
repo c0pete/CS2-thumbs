@@ -59,15 +59,15 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .vthumb canvas{display:block;height:46px;width:auto}
 .layers{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
 .layers h2{font:800 17px "Barlow Condensed",sans-serif;margin:0;padding:12px 14px 8px}
-#lyr{overflow-y:auto;flex:1;padding:0 8px 12px}
-.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) 34px;gap:8px;align-items:center;padding:5px 6px;border-radius:5px;cursor:pointer;border:1px solid transparent}
-.lrow:hover{background:#223044}
-.lrow.sel{background:#243a52;border-color:#35567a}
-.lrow.drop{border-top:2px solid var(--acc)}
-.lrow{box-shadow:inset 4px 0 0 var(--tc,#556)}
+#lyr{overflow-y:auto;flex:1;padding:12px 12px 16px}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) 38px;gap:12px;align-items:center;padding:10px 10px 10px 12px;margin-bottom:8px;border-radius:8px;cursor:pointer;border:1px solid #2f4a68;background:#1e2937;position:relative;overflow:hidden}
+.lrow:after{content:"";position:absolute;top:0;right:0;width:18px;height:18px;background:var(--tc,#556);clip-path:polygon(0 0,100% 0,100% 100%);border-top-right-radius:8px;pointer-events:none}
+.lrow:hover{background:#223144;border-color:#3d5f86}
+.lrow.sel{background:#243a52;border-color:var(--acc)}
+.lrow.drop{box-shadow:0 -4px 0 -1px var(--acc)}
 .tools .tool svg{color:var(--tc)}
 .lrow.dropin{outline:2px solid var(--acc);outline-offset:-2px;background:#1f3550}
-.lrow.child{grid-template-columns:auto minmax(0,1fr) 34px;margin-left:26px;padding:2px 6px;position:relative}
+.lrow.child{grid-template-columns:auto minmax(0,1fr) 38px;margin-left:26px;padding:5px 8px;overflow:visible}
 .lrow.child:before{content:"";position:absolute;left:-14px;top:0;bottom:50%;border-left:1px solid #3a4b60;border-bottom:1px solid #3a4b60;width:10px}
 .lrow.child .fxi{width:30px;height:22px;display:flex;align-items:center;justify-content:center;color:var(--acc);font:700 12px Barlow}
 .lrow.child .nm{font-size:13px}
@@ -81,15 +81,16 @@ h1{font:800 24px/1 "Barlow Condensed",sans-serif;margin:0}
 .pcard .acts{padding:6px 8px 8px;margin:0}
 #proj{width:min(92vw,720px);max-width:min(92vw,720px)}
 .th{display:flex;gap:4px}
-.th .mt{width:30px;background:#000;outline:1px solid #3a4b60}
+.th .mt{width:48px;background:#000;outline:1px solid #3a4b60}
 .th .mt.edit{outline:2px solid var(--acc)}
-.lrow canvas{width:52px;height:30px;border-radius:2px;background:#0b0f14 repeating-conic-gradient(#1d2633 0 25%,#151c25 0 50%) 0 0/8px 8px;display:block}
-.lrow .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lrow .nm small{display:block;color:var(--mute);font-size:11px}
+.lrow canvas{width:84px;height:48px;border-radius:3px;background:#0b0f14 repeating-conic-gradient(#1d2633 0 25%,#151c25 0 50%) 0 0/8px 8px;display:block}
+.lrow .nm{font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .nm small{display:block;color:var(--mute);font-size:13px}
 .lrow.off .nm,.lrow.off canvas{opacity:.4}
 .eye{min-height:30px;width:30px;padding:0;border:0;background:transparent;color:var(--mute);cursor:pointer;border-radius:4px}
 .eye:hover{color:var(--ink);background:#2c3d54}
-.props{padding:8px 8px 12px 10px;margin:2px 0 8px;border-left:2px solid var(--acc);background:#16202b;border-radius:0 5px 5px 0}
+.props{padding:10px 10px 12px 12px;margin:-4px 0 10px;border:1px solid var(--acc);border-top:0;background:#16202b;border-radius:0 0 8px 8px}
+.lrow.sel:has(+.props){border-radius:8px 8px 0 0;margin-bottom:0}
 .pf{display:grid;grid-template-columns:6.4em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:5px 0;font-size:13px;color:var(--mute)}
 .pf output{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ptop{display:flex;justify-content:flex-end;gap:2px;margin:-4px -4px 4px 0}
@@ -169,7 +170,6 @@ dialog img{max-width:100%;display:block;margin:10px 0}
     </div>
     <input type="file" id="up" accept="image/png,image/jpeg,image/webp,.tga" multiple hidden>
   </nav>
-    <h2>Capas</h2>
     <div id="lyr"></div>
   </aside>
 </main>
