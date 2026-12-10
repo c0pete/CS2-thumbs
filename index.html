@@ -179,7 +179,7 @@ dialog img{max-width:100%;display:block;margin:10px 0}
   <p class="note" id="projSrc"></p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
     <input type="text" id="projName" placeholder="Nombre del proyecto" style="flex:1;min-width:180px">
-    <button id="projSave" class="cta">Guardar</button><button id="projNew">Nuevo</button><button id="projDrive" hidden>Conectar Drive</button>
+    <button id="projSave" class="cta">Guardar</button><button id="projNew">Nuevo</button><button id="projDrive" hidden>Conectar con Google</button>
   </div>
   <div class="pgrid" id="projList"></div>
   <div style="text-align:right;margin-top:10px"><button id="projClose">Cerrar</button></div>
@@ -190,8 +190,7 @@ dialog img{max-width:100%;display:block;margin:10px 0}
   <div id="driveOff" class="note">Google Drive funciona en la versión publicada en Cloudflare, no dentro de Claude.</div>
   <div id="driveOn" hidden>
     <h3 style="font-size:17px;margin-top:12px">Google Drive</h3>
-    <label class="pf">Client ID<input type="text" id="gid" placeholder="xxxx.apps.googleusercontent.com"><span></span></label>
-    <div style="display:flex;gap:8px;align-items:center"><button id="gConnect">Conectar Drive</button><span id="gState" class="note">Sin conectar</span></div>
+    <div style="display:flex;gap:8px;align-items:center"><button id="gConnect">Conectar con Google</button><span id="gState" class="note">Sin conectar</span></div>
     <label class="pf" style="grid-template-columns:auto 1fr"><input type="checkbox" id="gExports"> Subir también las exportaciones</label>
     <p class="note">Cada imagen que subas o pegues se guarda en la carpeta «CS2 thumbs» de tu Drive.</p>
   </div>
@@ -709,14 +708,14 @@ window.addEventListener("resize",draw);new ResizeObserver(()=>draw()).observe($(
 
 /* ---------- Google Drive (solo fuera de Claude) ---------- */
 let gTok=null,gClient=null,gFolder=null;
-const gid=$("#gid");gid.value=store.get("cs2t-gid")||"";gid.oninput=()=>store.set("cs2t-gid",gid.value.trim());
+const CLIENT_ID="566995596064-8c636kdqlsgg4c0f2gud6v1hbpttur9k.apps.googleusercontent.com";
 $("#gExports").checked=!!store.get("cs2t-gexp");$("#gExports").onchange=e=>store.set("cs2t-gexp",e.target.checked);
 $("#x2").checked=!!store.get("cs2t-x2");$("#x2").onchange=e=>store.set("cs2t-x2",e.target.checked);
 if(!inFrame){$("#driveOff").hidden=true;$("#driveOn").hidden=false;}
 const gState=t=>$("#gState").textContent=t;
 function loadGIS(){return new Promise((ok,ko)=>{if(window.google?.accounts?.oauth2)return ok();const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=ok;s.onerror=()=>ko(new Error("no cargó Google"));document.head.appendChild(s);});}
 function getToken(prompt){return new Promise((ok,ko)=>{gClient.callback=r=>{if(r.error)return ko(new Error(r.error));gTok=r.access_token;setTimeout(()=>gTok=null,(r.expires_in-60)*1000);ok(gTok);};gClient.requestAccessToken({prompt});});}
-$("#gConnect").onclick=async()=>{const id=gid.value.trim();if(!id)return toast("Pegá primero tu Client ID de Google");
+$("#gConnect").onclick=async()=>{const id=CLIENT_ID;
   try{gState("Conectando…");await loadGIS();gClient=google.accounts.oauth2.initTokenClient({client_id:id,scope:"https://www.googleapis.com/auth/drive.file",callback:()=>{}});
     await getToken("consent");await folder();gState("Conectado · carpeta CS2 thumbs");toast("Drive conectado");if($("#proj").open)openProj();}
   catch(e){gState("Sin conectar");toast("No se pudo conectar: "+e.message);}};
